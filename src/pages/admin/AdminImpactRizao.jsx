@@ -4,7 +4,7 @@ import api from '../../services/api'
 import { formatCFA as fmt } from '../../utils/format'
 
 
-const RIZERIE_COLORS = ['#1b75bc', '#62bb46', '#F9A825', '#9C27B0', '#00897B', '#E64A19', '#5C6BC0']
+const RIZERIE_COLORS = ['#1b75bc', '#62bb46', '#0f4c81', '#4a9bd6', '#0b2a47', '#8fb9dc', '#5f7488']
 
 function fillMonths(data, n = 12) {
   const now = new Date()
@@ -59,7 +59,7 @@ export default function AdminImpactRizao() {
 
   if (loading) return (
     <div className="flex justify-center py-16">
-      <span className="w-8 h-8 border-4 border-[#62bb46] border-t-transparent rounded-full animate-spin" />
+      <span className="w-8 h-8 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
     </div>
   )
 
@@ -91,7 +91,7 @@ export default function AdminImpactRizao() {
               sub="Emplois enregistrés via le Cockpit"
               color="#62bb46"
             />
-            <MetricCard title="Clients servis" value={performance.global.nb_clients.toLocaleString('fr-FR')} sub="Clients uniques sur toutes les ventes" color="#9C27B0" />
+            <MetricCard title="Clients servis" value={performance.global.nb_clients.toLocaleString('fr-FR')} sub="Clients uniques sur toutes les ventes" color="#0f4c81" />
             <MetricCard title="Contrats actifs" value={performance.global.contrats_actifs.toLocaleString('fr-FR')} sub="Engagements commerciaux récurrents" color="#00897B" />
           </div>
 
@@ -101,7 +101,7 @@ export default function AdminImpactRizao() {
               {[
                 { label: 'Soldées', n: performance.global.nb_paye, color: '#62bb46' },
                 { label: 'En cours', n: performance.global.nb_en_cours, color: '#F9A825' },
-                { label: 'En retard', n: performance.global.nb_retard, color: '#E64A19' },
+                { label: 'En retard', n: performance.global.nb_retard, color: '#F9A825' },
               ].map(({ label, n, color }) => {
                 const pct = performance.global.nb_ventes > 0 ? Math.round(n / performance.global.nb_ventes * 100) : 0
                 return (

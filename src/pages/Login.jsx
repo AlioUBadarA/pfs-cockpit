@@ -7,7 +7,7 @@ import pfsLogo from '../assets/pfs-logo.png'
 const REMEMBER_KEY = 'pfs_remember_identifiant'
 
 // Couleurs PFS du panneau gauche : vert en haut, bleu en bas.
-const LOGIN_COLOR_GRADIENT = 'linear-gradient(180deg, #62bb46 0%, #62bb46 12%, #1b75bc 72%, #1b75bc 100%)'
+const LOGIN_COLOR_GRADIENT = 'linear-gradient(180deg, #1b75bc 0%, #1b75bc 55%, #0f4c81 100%)'
 
 // Opacité des couleurs, de gauche à droite. Le fondu commence dans le panneau gauche
 // (pleine opacité jusqu'à 52 %, 30 % au bord), puis se prolonge dans la zone du formulaire
@@ -137,9 +137,9 @@ export default function Login() {
 
   return (
     <div className="min-h-[100dvh] w-full bg-[#f7f9fb] md:grid md:grid-cols-[minmax(240px,0.82fr)_minmax(0,1.18fr)] xl:grid-cols-[minmax(340px,0.9fr)_minmax(0,1.1fr)]">
-      {/* Panneau gauche : vert PFS (haut) vers bleu PFS (bas), les couleurs s'estompent vers le blanc à droite */}
+      {/* Panneau gauche : bleu PFS, qui s'estompe vers le blanc à droite. Le vert est réservé au bouton principal. */}
       <aside
-        className="relative hidden min-h-[100dvh] flex-col justify-between overflow-hidden bg-white py-8 pl-7 pr-[38%] text-[#102536] md:sticky md:top-0 md:flex md:h-[100dvh] lg:pl-9 xl:py-10 xl:pl-12"
+        className="relative hidden min-h-[100dvh] flex-col justify-between overflow-hidden bg-white py-8 pl-7 pr-[38%] text-[#0b2a47] md:sticky md:top-0 md:flex md:h-[100dvh] lg:pl-9 xl:py-10 xl:pl-12"
         aria-label="Présentation de Sales Cockpit"
       >
         <div
@@ -157,7 +157,7 @@ export default function Login() {
             <img src={pfsIcon} alt="" className="h-full w-full object-contain" />
           </div>
           <div className="flex-none">
-            <p className="whitespace-nowrap text-[clamp(11px,1.05vw,15px)] font-bold uppercase leading-tight tracking-[0.1em] text-[#102536]">
+            <p className="whitespace-nowrap text-[clamp(11px,1.05vw,15px)] font-bold uppercase leading-tight tracking-[0.1em] text-[#0b2a47]">
               Partners In Food Solutions
             </p>
             <p className="mt-0.5 font-display text-[25px] font-semibold leading-tight">
@@ -196,7 +196,7 @@ export default function Login() {
         </div>
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#1b75bc]/[0.06] blur-3xl" />
-          <div className="absolute -left-24 top-1/3 h-64 w-64 rounded-full bg-[#62bb46]/[0.08] blur-3xl md:hidden" />
+          <div className="absolute -left-24 top-1/3 h-64 w-64 rounded-full bg-[#1b75bc]/[0.08] blur-3xl md:hidden" />
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#1b75bc]/20 to-transparent md:hidden" />
         </div>
 
@@ -208,7 +208,7 @@ export default function Login() {
                 <img src={pfsIcon} alt="Partners In Food Solutions" className="h-full w-full object-contain" />
               </div>
               <div className="min-w-0">
-                <p className="font-display text-base font-semibold leading-tight text-[#102536]">
+                <p className="font-display text-base font-semibold leading-tight text-[#0b2a47]">
                   Sales Cockpit
                 </p>
                 <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gray-400">
@@ -220,7 +220,7 @@ export default function Login() {
             <div className="login-rise login-rise-1">
               <h1
                 id="login-title"
-                className="font-display text-[clamp(2.2rem,3.4vw,2.9rem)] font-semibold leading-tight text-[#102536]"
+                className="font-display text-[clamp(2.2rem,3.4vw,2.9rem)] font-semibold leading-tight text-[#0b2a47]"
               >
                 Connexion
               </h1>
@@ -359,7 +359,7 @@ export default function Login() {
                   onChange={(e) => setRememberMe(e.target.checked)}
                   className="h-4 w-4 cursor-pointer rounded border-[#c3d0d9] accent-[#1b75bc] focus:ring-2 focus:ring-[#1b75bc]/25"
                 />
-                <span className="transition-colors duration-150 group-hover:text-[#102536]">
+                <span className="transition-colors duration-150 group-hover:text-[#0b2a47]">
                   Se souvenir de moi
                 </span>
               </label>
@@ -367,7 +367,7 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={loading}
-                className="login-submit group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-3.5 text-[16.5px] font-semibold text-white transition-colors duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1b75bc]/30 disabled:cursor-not-allowed disabled:opacity-70"
+                className="login-submit group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-3.5 text-[16.5px] font-semibold text-[#0b2a47] transition-colors duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1b75bc]/30 disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {loading ? (
                   <span className="h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
@@ -382,7 +382,7 @@ export default function Login() {
             {/* Compte de démonstration */}
             <div className="login-rise login-rise-3 mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-[#cbd8e1] bg-[#f8fafb] px-3.5 py-3">
               <div className="min-w-0 flex-1 basis-[200px]">
-                <p className="text-[15px] font-semibold text-[#102536]">Découvrir la plateforme</p>
+                <p className="text-[15px] font-semibold text-[#0b2a47]">Découvrir la plateforme</p>
                 <p className="text-[13.5px] leading-snug text-[#6b7b87]">
                   Compte de démonstration, données fictives.
                 </p>

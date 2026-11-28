@@ -128,7 +128,7 @@ export default function AdminConnexionsRiziers() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <KpiCard title="Aujourd'hui"   value={k.jour}    sub={`${k.riziers_jour} rizier${k.riziers_jour > 1 ? 's' : ''}`}       icon="📅" color="#1b75bc" />
             <KpiCard title="Cette semaine" value={k.semaine} sub={`${k.riziers_semaine} rizier${k.riziers_semaine > 1 ? 's' : ''}`} icon="📆" color="#F9A825" />
-            <KpiCard title="Ce mois"       value={k.mois}    sub={`${k.riziers_mois} rizier${k.riziers_mois > 1 ? 's' : ''}`}       icon="🗓" color="#9C27B0" />
+            <KpiCard title="Ce mois"       value={k.mois}    sub={`${k.riziers_mois} rizier${k.riziers_mois > 1 ? 's' : ''}`}       icon="🗓" color="#0f4c81" />
             <KpiCard
               title="Riziers actifs ce mois"
               value={`${k.riziers_mois} / ${k.total_riziers}`}

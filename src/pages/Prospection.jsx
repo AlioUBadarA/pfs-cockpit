@@ -162,7 +162,7 @@ export default function Prospection() {
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <KpiCard title="Prospects en cours" value={ouverts.length} color="#1b75bc" />
-        <KpiCard title="Valeur espérée" value={fmt(valeurPipeline)} color="#1565C0" />
+        <KpiCard title="Valeur espérée" value={fmt(valeurPipeline)} color="#1b75bc" />
         <KpiCard title="Taux de signature" value={`${tauxConversion} %`} color="#62bb46" />
         <KpiCard title="Gagnés / Perdus" value={`${gagnes} / ${perdus}`} color="#F9A825" />
       </div>
@@ -194,7 +194,7 @@ export default function Prospection() {
       <div className="card p-0 overflow-x-auto">
         {loading ? (
           <div className="flex justify-center py-10">
-            <span className="w-7 h-7 border-4 border-[#62bb46] border-t-transparent rounded-full animate-spin" />
+            <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
           </div>
         ) : items.length === 0 ? (
           <p className="text-sm text-gray-400 text-center py-10">Aucun prospect trouvé</p>

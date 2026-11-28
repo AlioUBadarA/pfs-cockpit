@@ -50,7 +50,7 @@ export default function Dashboard() {
   const prodArr = (data?.ca_par_produit || []).map((p) => ({ label: p.produit, val: p.ca, disp: fmt(p.ca) }))
   const atteinteVendeurs = (data?.atteinte_vendeurs || []).map((v) => ({
     label: v.nom, val: v.taux_atteinte, disp: pct(v.taux_atteinte),
-    color: v.taux_atteinte >= 100 ? '#1B5E20' : v.taux_atteinte >= 80 ? '#1b75bc' : '#CC0000',
+    color: v.taux_atteinte >= 100 ? '#4f9d37' : v.taux_atteinte >= 80 ? '#1b75bc' : '#CC0000',
   }))
   const mv = data?.mouvements || {}
 
@@ -74,17 +74,17 @@ export default function Dashboard() {
       )}
 
       {/* Le chiffre qui compte : le CA de l'année, face à l'objectif. */}
-      <section className="card">
+      <section className="hero-pfs">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--cc-text-muted)' }}>Chiffre d'affaires de l'année</p>
-            <p className="font-display text-4xl font-bold tabular-nums mt-1" style={{ color: 'var(--cc-text)' }}>{fmt(kpis.ca_ytd)}</p>
-            <p className="text-sm mt-1" style={{ color: 'var(--cc-text-muted)' }}>sur {kpis.nb_ventes_ytd ?? 0} commandes</p>
+            <p className="hero-label text-xs font-semibold uppercase tracking-wider">Chiffre d'affaires de l'année</p>
+            <p className="font-display text-4xl font-bold tabular-nums mt-1">{fmt(kpis.ca_ytd)}</p>
+            <p className="hero-label text-sm mt-1">sur {kpis.nb_ventes_ytd ?? 0} commandes</p>
           </div>
           <div className="sm:text-right">
-            <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--cc-text-muted)' }}>Marge nette</p>
-            <p className="font-display text-2xl font-semibold tabular-nums mt-1" style={{ color: 'var(--cc-text)' }}>{fmt(kpis.marge_nette)}</p>
-            <p className="text-sm mt-1" style={{ color: 'var(--cc-text-muted)' }}>{kpis.taux_marge_nette ?? 0} % du CA</p>
+            <p className="hero-label text-xs font-semibold uppercase tracking-wider">Marge nette</p>
+            <p className="font-display text-2xl font-semibold tabular-nums mt-1">{fmt(kpis.marge_nette)}</p>
+            <p className="hero-label text-sm mt-1">{kpis.taux_marge_nette ?? 0} % du CA</p>
           </div>
         </div>
         <Progression atteinte={kpis.taux_atteinte} projection={kpis.projection_annuel} objectif={kpis.objectif_annuel} />
@@ -111,7 +111,7 @@ export default function Dashboard() {
             ) : (
               <ResponsiveContainer width="100%" height={240}>
                 <BarChart data={chartData} barSize={28}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e6eff7" />
                   <XAxis dataKey="mois" tick={{ fontSize: 12 }} />
                   <YAxis
                     tick={{ fontSize: 11 }}
@@ -119,7 +119,7 @@ export default function Dashboard() {
                   />
                   <Tooltip content={<CustomTooltip />} />
                   {objectifMensuel > 0 && (
-                    <ReferenceLine y={objectifMensuel} stroke="#1B5E20" strokeDasharray="6 4" label={{ value: `Objectif ${fmt(objectifMensuel)}/mois`, fontSize: 11, fill: '#1B5E20', position: 'insideTopLeft' }} />
+                    <ReferenceLine y={objectifMensuel} stroke="#4f9d37" strokeDasharray="6 4" label={{ value: `Objectif ${fmt(objectifMensuel)}/mois`, fontSize: 11, fill: '#1B5E20', position: 'insideTopLeft' }} />
                   )}
                   <Bar dataKey="ca" fill="#1b75bc" radius={[4, 4, 0, 0]} />
                 </BarChart>
@@ -138,10 +138,10 @@ export default function Dashboard() {
           <BarList items={topClients} labelWidth="140px" dense />
         </Panel>
         <Panel title="CA par segment">
-          <BarList items={segArr} labelWidth="140px" dense color="#5a6b7a" />
+          <BarList items={segArr} labelWidth="140px" dense color="#0f4c81" />
         </Panel>
         <Panel title="CA par région">
-          <BarList items={regArr} labelWidth="120px" dense color="#7a6a52" />
+          <BarList items={regArr} labelWidth="120px" dense color="#4a9bd6" />
         </Panel>
       </div>
 
@@ -154,7 +154,7 @@ export default function Dashboard() {
           right={<Link to="/actions" className="text-xs font-semibold" style={{ color: 'var(--cc-accent)' }}>Voir les alertes →</Link>}
         >
           <div className="grid grid-cols-2 gap-4">
-            <Stat label="Clients gagnés" value={mv.clients_gagnes ?? 0} sub="opportunités signées" color="#1B5E20" />
+            <Stat label="Clients gagnés" value={mv.clients_gagnes ?? 0} sub="opportunités signées" color="#4f9d37" />
             <Stat label="Clients perdus" value={mv.clients_perdus ?? 0} sub="prospects perdus" color="#CC0000" />
             <Stat label="Nouveaux contrats" value={mv.nouveaux_contrats ?? 0} sub="signés cette année" />
             <Stat label="Cmd en retard" value={mv.cmd_retard ?? 0} sub="paiement" color="#F9A825" />
@@ -165,23 +165,22 @@ export default function Dashboard() {
   )
 }
 
-/** Barre d'atteinte de l'objectif annuel : vert si atteint, bleu si en bonne voie, rouge sinon. */
+/** Barre d'atteinte de l'objectif annuel (sur bandeau bleu) : le vert montre la progression. */
 function Progression({ atteinte, projection, objectif }) {
   const taux = Math.max(0, Number(atteinte) || 0)
-  const couleur = taux >= 100 ? '#1B5E20' : taux >= 80 ? 'var(--cc-accent)' : '#CC0000'
   return (
     <div className="mt-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
         <span>
-          <span className="font-semibold tabular-nums" style={{ color: couleur }}>{pct(atteinte)}</span>
-          <span style={{ color: 'var(--cc-text-muted)' }}> de l'objectif atteint</span>
+          <span className="font-semibold tabular-nums">{pct(atteinte)}</span>
+          <span className="hero-label"> de l'objectif atteint</span>
         </span>
-        <span className="tabular-nums" style={{ color: 'var(--cc-text-muted)' }}>
+        <span className="hero-label tabular-nums">
           Projection {fmt(projection)} · objectif {fmt(objectif)}
         </span>
       </div>
-      <div className="h-2 rounded-full mt-2 overflow-hidden" style={{ background: '#e8edf1' }} role="progressbar" aria-valuenow={Math.round(taux)} aria-valuemin={0} aria-valuemax={100} aria-label="Atteinte de l'objectif annuel">
-        <div className="h-full rounded-full" style={{ width: `${Math.min(100, taux)}%`, background: couleur }} />
+      <div className="hero-track h-2 rounded-full mt-2 overflow-hidden" role="progressbar" aria-valuenow={Math.round(taux)} aria-valuemin={0} aria-valuemax={100} aria-label="Atteinte de l'objectif annuel">
+        <div className="hero-fill h-full rounded-full" style={{ width: `${Math.min(100, taux)}%` }} />
       </div>
     </div>
   )
@@ -219,7 +218,7 @@ function Stat({ label, value, sub, color }) {
 function Loader() {
   return (
     <div className="flex items-center justify-center py-20">
-      <span className="w-8 h-8 border-4 border-[#62bb46] border-t-transparent rounded-full animate-spin" />
+      <span className="w-8 h-8 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
     </div>
   )
 }

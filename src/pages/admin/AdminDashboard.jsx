@@ -242,7 +242,7 @@ export default function AdminDashboard() {
     return acc
   }, {})
 
-  const RIZERIE_COLORS = ['#1b75bc', '#62bb46', '#F9A825', '#9C27B0', '#00897B', '#E64A19', '#5C6BC0']
+  const RIZERIE_COLORS = ['#1b75bc', '#62bb46', '#0f4c81', '#4a9bd6', '#0b2a47', '#8fb9dc', '#5f7488']
   const rizerieColorMap = rizeries.reduce((acc, r, i) => {
     acc[r.nom] = RIZERIE_COLORS[i % RIZERIE_COLORS.length]
     return acc
@@ -303,7 +303,7 @@ export default function AdminDashboard() {
           </div>
           {loading ? (
             <div className="flex justify-center py-10">
-              <span className="w-7 h-7 border-4 border-[#62bb46] border-t-transparent rounded-full animate-spin" />
+              <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
             </div>
           ) : rizeries.length === 0 ? (
             <div className="card text-center py-10">
@@ -411,7 +411,7 @@ export default function AdminDashboard() {
 
           {loading ? (
             <div className="flex justify-center py-10">
-              <span className="w-7 h-7 border-4 border-[#62bb46] border-t-transparent rounded-full animate-spin" />
+              <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
             </div>
           ) : filteredUsers.length === 0 ? (
             <p className="text-sm text-gray-400 text-center py-10">Aucun compte trouvé</p>

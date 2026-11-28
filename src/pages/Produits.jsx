@@ -107,7 +107,7 @@ export default function Produits() {
 
       <div className="card p-0 overflow-x-auto">
         {loading ? (
-          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-[#62bb46] border-t-transparent rounded-full animate-spin" /></div>
+          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" /></div>
         ) : items.length === 0 ? (
           <div className="text-center py-12 text-gray-400">
             <p className="text-sm mb-3">Aucun produit enregistré</p>

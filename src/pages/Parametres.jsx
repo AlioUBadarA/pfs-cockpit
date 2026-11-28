@@ -105,7 +105,7 @@ export default function Parametres() {
   if (loading && !data) {
     return (
       <div className="flex justify-center py-16">
-        <span className="w-7 h-7 border-4 border-[#62bb46] border-t-transparent rounded-full animate-spin" />
+        <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
       </div>
     )
   }

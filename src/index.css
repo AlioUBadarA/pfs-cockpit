@@ -5,18 +5,23 @@
 /* Identité visuelle "Sales Cockpit", palette reprise du logo Partners In Food
    Solutions (bleu #1b75bc / vert #62bb46), variables centralisées dans ce fichier. */
 :root {
-  --cc-bg: #f3f5f7;
-  --cc-border: #dde3e8;
+  --cc-bg: #f5f9fc;
+  --cc-border: #d9e6f1;
   --cc-accent: #1b75bc;
+  --cc-accent-dark: #0f4c81;
   --cc-accent-light: #62bb46;
-  --cc-text: #16212b;
-  --cc-text-muted: #6b7b87;
+  --cc-wake: #62bb46;
+  --cc-wake-dark: #4f9d37;
+  --cc-wake-tint: #eef8ea;
+  --cc-ink: #0b2a47;
+  --cc-text: #0b2a47;
+  --cc-text-muted: #5f7488;
   /* Navigation claire, inspirée d'Ant Design Pro */
   --cc-nav-text: #4b5c68;
   --cc-nav-muted: #7a8b97;
   --cc-nav-active: #1b75bc;
   --cc-nav-active-bg: #eaf3fb;
-  --cc-nav-hover: #f3f6f8;
+  --cc-nav-hover: #f5f9fc;
 }
 
 * {
@@ -41,14 +46,24 @@ body {
     border-color: var(--cc-border);
   }
 
+  /* Action principale : la touche de vert qui réveille. Une seule par vue. */
   .btn-primary {
+    @apply font-semibold px-4 py-2 rounded-lg transition-colors duration-150 cursor-pointer;
+    background-color: var(--cc-wake);
+    color: var(--cc-ink);
+  }
+  .btn-primary:hover { background-color: var(--cc-wake-dark); color: #fff; }
+  .btn-primary:focus-visible { outline: 2px solid var(--cc-accent); outline-offset: 2px; }
+
+  /* Action de même niveau, calme : bleu PFS. */
+  .btn-brand {
     @apply text-white font-medium px-4 py-2 rounded-lg transition-colors duration-150 cursor-pointer;
     background-color: var(--cc-accent);
   }
-  .btn-primary:hover { background-color: var(--cc-accent-light); }
+  .btn-brand:hover { background-color: var(--cc-accent-dark); }
 
   .btn-secondary {
-    @apply bg-white hover:bg-gray-50 text-gray-700 font-medium px-4 py-2 rounded-lg border border-gray-300 transition-colors duration-150 cursor-pointer;
+    @apply bg-white hover:bg-[#f5f9fc] text-[#0b2a47] font-medium px-4 py-2 rounded-lg border border-[#c9dbea] transition-colors duration-150 cursor-pointer;
   }
 
   .btn-danger {
@@ -63,7 +78,7 @@ body {
 
   .table-cell {
     @apply px-4 py-2.5 text-[13px] text-gray-700;
-    border-bottom: 1px solid #eef1f3;
+    border-bottom: 1px solid #e6eff7;
   }
 
   .input {
@@ -85,7 +100,7 @@ body {
   }
   .kpi-value {
     @apply font-display text-2xl font-semibold leading-none;
-    color: var(--cc-text);
+    color: var(--cc-accent);
   }
   .kpi-sub {
     @apply text-xs flex items-center gap-1;
@@ -98,7 +113,7 @@ body {
   }
   .panel-header {
     @apply flex items-baseline justify-between gap-3 pb-2.5 border-b;
-    border-color: #e9edf0;
+    border-color: #e6eff7;
   }
   .panel-title {
     @apply font-display text-base font-semibold;
@@ -111,7 +126,7 @@ body {
 
   .bar-row-track {
     @apply h-2.5 rounded-full overflow-hidden;
-    background: #eef1f3;
+    background: #d9e6f1;
   }
 }
 
@@ -128,10 +143,11 @@ body {
 .login-rise-4    { animation-delay: .26s; }
 
 .login-submit {
-  background-color: #1b75bc;
+  background-color: #62bb46;
 }
 .login-submit:hover:not(:disabled) {
-  background-color: #1667a6;
+  background-color: #4f9d37;
+  color: #fff;
 }
 
 /* ── Pages d'état : service indisponible / erreur inattendue ── */
@@ -193,3 +209,15 @@ body {
     animation: none !important;
   }
 }
+
+
+/* Bandeau d'en-tête bleu PFS (chiffre clé du Dashboard) */
+.hero-pfs {
+  background: var(--cc-accent);
+  color: #fff;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+}
+.hero-pfs .hero-label { color: rgba(255,255,255,.85); }
+.hero-pfs .hero-track { background: rgba(255,255,255,.3); }
+.hero-pfs .hero-fill { background: var(--cc-wake); }

@@ -271,7 +271,7 @@ export default function Encaissements() {
           )}
 
           {loadingVers ? (
-            <div className="flex justify-center py-8"><span className="w-6 h-6 border-4 border-[#62bb46] border-t-transparent rounded-full animate-spin" /></div>
+            <div className="flex justify-center py-8"><span className="w-6 h-6 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" /></div>
           ) : versements.length === 0 ? (
             <p className="text-sm text-gray-400 text-center py-8">Aucun versement enregistré.</p>
           ) : (

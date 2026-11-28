@@ -217,7 +217,7 @@ export default function Pilotage() {
 
       {loading ? (
         <div className="flex justify-center py-10">
-          <span className="w-7 h-7 border-4 border-[#62bb46] border-t-transparent rounded-full animate-spin" />
+          <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
         </div>
       ) : (
         <div className="space-y-4">

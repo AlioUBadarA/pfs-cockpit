@@ -1,11 +1,11 @@
 // Gère les deux formes : 'Paye' (DB) et 'Payé' (affichage)
 const CONFIG = {
-  'Payé':      { label: 'Payé',      cls: 'bg-green-100 text-green-800 border border-green-300' },
-  'Paye':      { label: 'Payé',      cls: 'bg-green-100 text-green-800 border border-green-300' },
-  'En cours':  { label: 'En cours',  cls: 'bg-orange-100 text-orange-800 border border-orange-300' },
+  'Payé':      { label: 'Payé',      cls: 'bg-[#eef8ea] text-[#2f6b1f] border border-[#b9e0aa]' },
+  'Paye':      { label: 'Payé',      cls: 'bg-[#eef8ea] text-[#2f6b1f] border border-[#b9e0aa]' },
+  'En cours':  { label: 'En cours',  cls: 'bg-amber-50 text-amber-800 border border-amber-300' },
   'En retard': { label: 'En retard', cls: 'bg-red-100 text-red-800 border border-red-300' },
-  'Actif':     { label: 'Actif',     cls: 'bg-green-100 text-green-800 border border-green-300' },
-  'Prospect':  { label: 'Prospect',  cls: 'bg-blue-100 text-blue-800 border border-blue-300' },
+  'Actif':     { label: 'Actif',     cls: 'bg-[#eef8ea] text-[#2f6b1f] border border-[#b9e0aa]' },
+  'Prospect':  { label: 'Prospect',  cls: 'bg-[#eaf3fb] text-[#1b75bc] border border-[#b9d6ec]' },
   'Dormant':   { label: 'Dormant',   cls: 'bg-red-100 text-red-800 border border-red-300' },
 }
 

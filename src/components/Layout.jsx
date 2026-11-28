@@ -91,7 +91,7 @@ export default function Layout() {
             type="button"
             onClick={() => setMobileNavOpen(false)}
             aria-label="Fermer le menu"
-            className="absolute inset-0 h-full w-full cursor-default bg-[#102536]/45 backdrop-blur-[2px]"
+            className="absolute inset-0 h-full w-full cursor-default bg-[#0b2a47]/45 backdrop-blur-[2px]"
           />
           <div className="cc-drawer-in relative flex h-full w-[280px] max-w-[86vw] shadow-[0_24px_60px_-20px_rgba(16,37,54,.5)]">
             <Sidebar
@@ -118,7 +118,7 @@ export default function Layout() {
 
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
           <div className="mx-auto w-full max-w-7xl">
-            <Suspense fallback={<div className="flex justify-center py-20" role="status" aria-label="Chargement"><span className="w-7 h-7 border-4 border-[#62bb46] border-t-transparent rounded-full animate-spin" /></div>}>
+            <Suspense fallback={<div className="flex justify-center py-20" role="status" aria-label="Chargement"><span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" /></div>}>
               <Outlet />
             </Suspense>
           </div>

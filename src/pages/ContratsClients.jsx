@@ -192,7 +192,7 @@ export default function ContratsClients() {
       {/* Tableau */}
       <div className="card p-0 overflow-x-auto">
         {loading ? (
-          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-[#62bb46] border-t-transparent rounded-full animate-spin" /></div>
+          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" /></div>
         ) : visibleItems.length === 0 ? (
           <div className="text-center py-12 text-gray-400">
             <p className="text-sm mb-3">{filterStatut ? 'Aucun contrat pour ce statut' : 'Aucun contrat enregistré'}</p>
@@ -332,7 +332,7 @@ export default function ContratsClients() {
       {/* Échéancier mensuel du contrat */}
       <Modal open={!!echModal} onClose={() => setEchModal(null)} title={`Échéancier · ${echModal?.client_nom || ''}`} width="max-w-3xl">
         {echLoading ? (
-          <div className="flex justify-center py-8"><span className="w-6 h-6 border-4 border-[#62bb46] border-t-transparent rounded-full animate-spin" /></div>
+          <div className="flex justify-center py-8"><span className="w-6 h-6 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" /></div>
         ) : echList.length === 0 ? (
           <p className="text-sm text-gray-400 text-center py-8">Aucune échéance générée.</p>
         ) : (

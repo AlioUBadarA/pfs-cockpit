@@ -254,7 +254,7 @@ export default function Equipe() {
       <Panel title="Performance individuelle" sub="trié par équipe · objectif · réalisé · écart · forecast · marge · créances">
         {loading ? (
           <div className="flex justify-center py-10">
-            <span className="w-7 h-7 border-4 border-[#62bb46] border-t-transparent rounded-full animate-spin" />
+            <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
           </div>
         ) : vendeurs.length === 0 ? (
           <div className="text-center py-10">

@@ -51,7 +51,7 @@ export default function Rentabilite() {
     { v: r.type_client, c: '#8a7f6e' },
     { v: fmt(r.ca), c: '#1b75bc', bold: true },
     fmt(r.cout),
-    { v: fmt(r.marge), c: '#1565C0' },
+    { v: fmt(r.marge), c: "#1b75bc" },
     { v: <TauxBadge taux={r.taux_marge} /> },
     r.nb_ventes,
     { v: r.vendeur_nom || '-', c: '#9a8f7e' },
@@ -110,7 +110,7 @@ export default function Rentabilite() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <KpiCard title="CA total" value={fmt(data.ca_total)} color="#1b75bc" />
           <KpiCard title="Coût (réel + estimé)" value={fmt(data.cout_total)} sub={`estimé à ${tauxCout}% sans coût réel saisi`} color="#8a7f6e" />
-          <KpiCard title="Marge brute" value={fmt(data.marge_total)} color="#1565C0" />
+          <KpiCard title="Marge brute" value={fmt(data.marge_total)} color="#1b75bc" />
           <KpiCard title="Taux de marge" value={`${data.taux_marge_total}%`} color="#6b46c1" />
         </div>
       )}

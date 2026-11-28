@@ -72,7 +72,7 @@ export default function StatusPage({
   const colors = TONES[tone] || TONES.warning
 
   return (
-    <div className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-[#f7f9fb] text-[#102536]">
+    <div className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-[#f7f9fb] text-[#0b2a47]">
       {/* Filet dégradé de la charte PFS */}
       <div
         className="absolute inset-x-0 top-0 z-20 h-1 bg-gradient-to-r from-[#62bb46] via-[#1b75bc] to-[#62bb46]"
@@ -93,10 +93,10 @@ export default function StatusPage({
           <img src={pfsIcon} alt="" className="h-full w-full object-contain" />
         </div>
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase leading-tight tracking-[0.14em] text-[#102536] sm:text-[11.5px]">
+          <p className="text-[10px] font-bold uppercase leading-tight tracking-[0.14em] text-[#0b2a47] sm:text-[11.5px]">
             Partners In Food Solutions
           </p>
-          <p className="font-display text-[20px] font-semibold leading-tight text-[#102536] sm:text-[24px]">
+          <p className="font-display text-[20px] font-semibold leading-tight text-[#0b2a47] sm:text-[24px]">
             Sales Cockpit
           </p>
         </div>
@@ -139,7 +139,7 @@ export default function StatusPage({
                 id={titleId}
                 ref={headingRef}
                 tabIndex={-1}
-                className="mt-3 font-display text-[clamp(1.85rem,4.6vw,2.7rem)] font-semibold leading-[1.12] tracking-[-0.01em] text-[#102536] outline-none"
+                className="mt-3 font-display text-[clamp(1.85rem,4.6vw,2.7rem)] font-semibold leading-[1.12] tracking-[-0.01em] text-[#0b2a47] outline-none"
               >
                 {title}
               </h1>

@@ -85,7 +85,7 @@ export default function Forecast() {
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
         <KpiCard title="Objectif annuel" value={fmt(totalObj)} sub="saisi manuellement" color="#1b75bc" />
         <KpiCard title="CA contractualisé" value={fmt(contractualiseAnnuel)} sub="engagé via les contrats récurrents" color="#7a6a52" />
-        <KpiCard title="Réalisé" value={fmt(totalReal)} color="#1565C0" />
+        <KpiCard title="Réalisé" value={fmt(totalReal)} color="#1b75bc" />
         <KpiCard
           title="Avancement"
           value={avancement != null ? `${avancement}%` : '-'}

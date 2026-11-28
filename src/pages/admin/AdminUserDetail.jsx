@@ -142,7 +142,7 @@ export default function AdminUserDetail() {
     finally { setSaving(false) }
   }
 
-  if (loading) return <div className="flex justify-center py-20"><span className="w-8 h-8 border-4 border-[#62bb46] border-t-transparent rounded-full animate-spin" /></div>
+  if (loading) return <div className="flex justify-center py-20"><span className="w-8 h-8 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" /></div>
   if (error && !data) return <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-4 text-sm">{error}</div>
 
   const { user, stats = {}, ventes = [], clients = [], pilotage = [], vendeurs = [], managers = [] } = data

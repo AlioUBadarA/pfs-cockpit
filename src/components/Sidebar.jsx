@@ -78,7 +78,7 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
           </span>
           {!collapsed && (
             <span className="min-w-0">
-              <span className="block truncate font-display text-[15px] font-semibold leading-tight text-[#102536]">
+              <span className="block truncate font-display text-[15px] font-semibold leading-tight text-[#0b2a47]">
                 Sales Cockpit
               </span>
               <span className="mt-0.5 block truncate text-[10px] font-medium uppercase tracking-[0.14em] text-[#94a3ae]">
@@ -92,7 +92,7 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
             type="button"
             onClick={onToggle}
             aria-label="Fermer le menu"
-            className="flex h-9 w-9 flex-none items-center justify-center rounded-lg text-[#7a8b97] transition-colors hover:bg-[#f3f6f8] hover:text-[#102536]"
+            className="flex h-9 w-9 flex-none items-center justify-center rounded-lg text-[#7a8b97] transition-colors hover:bg-[#f5f9fc] hover:text-[#0b2a47]"
           >
             <NavIcon name="close" className="h-4 w-4" />
           </button>
@@ -135,7 +135,7 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
                         } ${
                           hasActiveChild
                             ? 'font-semibold text-[#1b75bc]'
-                            : 'text-[#4b5c68] hover:bg-[#f3f6f8] hover:text-[#102536]'
+                            : 'text-[#4b5c68] hover:bg-[#f5f9fc] hover:text-[#0b2a47]'
                         }`}
                       >
                         <span
@@ -176,7 +176,7 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
                                     `relative flex h-9 items-center rounded-lg pl-11 pr-3 text-[12.5px] transition-colors duration-150 ${
                                       isActive
                                         ? 'bg-[#eaf3fb] font-semibold text-[#1b75bc]'
-                                        : 'text-[#64757f] hover:bg-[#f4f7f9] hover:text-[#102536]'
+                                        : 'text-[#64757f] hover:bg-[#f4f7f9] hover:text-[#0b2a47]'
                                     }`
                                   }
                                 >
@@ -216,7 +216,7 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
                         } ${
                           isActive
                             ? 'bg-[#eaf3fb] font-semibold text-[#1b75bc]'
-                            : 'text-[#4b5c68] hover:bg-[#f3f6f8] hover:text-[#102536]'
+                            : 'text-[#4b5c68] hover:bg-[#f5f9fc] hover:text-[#0b2a47]'
                         }`
                       }
                     >
@@ -257,7 +257,7 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
             onClick={onToggle}
             aria-label={collapsed ? 'Déplier le menu' : 'Replier le menu'}
             aria-expanded={!collapsed}
-            className={`group flex h-10 w-full items-center rounded-lg text-[12.5px] font-medium text-[#64757f] transition-colors hover:bg-[#f3f6f8] hover:text-[#102536] ${
+            className={`group flex h-10 w-full items-center rounded-lg text-[12.5px] font-medium text-[#64757f] transition-colors hover:bg-[#f5f9fc] hover:text-[#0b2a47] ${
               collapsed ? 'justify-center' : 'gap-3 px-3'
             }`}
           >
@@ -275,7 +275,7 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
       {tooltip && (
         <div
           role="tooltip"
-          className="pointer-events-none fixed z-[70] hidden -translate-y-1/2 items-center whitespace-nowrap rounded-md bg-[#102536] px-2.5 py-1.5 text-[11.5px] font-medium text-white shadow-lg md:flex"
+          className="pointer-events-none fixed z-[70] hidden -translate-y-1/2 items-center whitespace-nowrap rounded-md bg-[#0b2a47] px-2.5 py-1.5 text-[11.5px] font-medium text-white shadow-lg md:flex"
           style={{ top: tooltip.top, left: 88 }}
         >
           {tooltip.label}

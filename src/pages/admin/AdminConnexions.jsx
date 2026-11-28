@@ -18,9 +18,9 @@ const ROLE_LABELS = {
   rizier:     { label: 'Rizier',     color: '#1b75bc' },
   vendeur:    { label: 'Vendeur',    color: '#62bb46' },
   manager:    { label: 'Manager',    color: '#F9A825' },
-  directeur:  { label: 'Directeur', color: '#9C27B0' },
-  support:    { label: 'Support',    color: '#00897B' },
-  superadmin: { label: 'Admin',      color: '#E64A19' },
+  directeur:  { label: 'Directeur', color: '#0f4c81' },
+  support:    { label: 'Support',    color: '#4a9bd6' },
+  superadmin: { label: 'Admin',      color: '#CC0000' },
 }
 
 function RolePill({ role }) {
@@ -119,7 +119,7 @@ export default function AdminConnexions() {
             <KpiCard title="Aujourd'hui"       value={data.kpi.aujourd_hui}       icon="📅" color="#1b75bc" />
             <KpiCard title="Utilisateurs uniques (auj.)" value={data.kpi.uniques_aujourd_hui} icon="👤" color="#62bb46" />
             <KpiCard title="Cette semaine"     value={data.kpi.cette_semaine}     icon="📆" color="#F9A825" />
-            <KpiCard title="Ce mois"           value={data.kpi.ce_mois}           icon="🗓" color="#9C27B0" />
+            <KpiCard title="Ce mois"           value={data.kpi.ce_mois}           icon="🗓" color="#0f4c81" />
           </div>
 
           {/* Graphique 30 jours */}

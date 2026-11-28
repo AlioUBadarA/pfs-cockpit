@@ -237,7 +237,7 @@ export default function NouvelleVente() {
 
           {loadingProduits ? (
             <div className="flex justify-center py-10">
-              <span className="w-7 h-7 border-4 border-[#62bb46] border-t-transparent rounded-full animate-spin" />
+              <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
             </div>
           ) : produits.length === 0 ? (
             <p className="text-sm text-amber-700 text-center py-10">Aucun produit au catalogue. Demandez à votre manager d'en ajouter.</p>

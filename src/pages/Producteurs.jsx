@@ -66,7 +66,7 @@ export default function Producteurs() {
           <input className="input max-w-sm" placeholder="Rechercher un nom, un numéro, une zone…" value={recherche} onChange={(e) => setRecherche(e.target.value)} />
         </div>
         {loading ? (
-          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-[#62bb46] border-t-transparent rounded-full animate-spin" /></div>
+          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" /></div>
         ) : !visibles.length ? (
           <p className="text-center text-sm text-gray-400 py-10">{items.length ? 'Aucun producteur ne correspond.' : 'Aucun producteur pour le moment.'}</p>
         ) : (
