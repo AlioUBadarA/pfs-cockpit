@@ -17,6 +17,7 @@ export default {
           'blue-ink': '#0b2a47',
           'blue-tint': '#eaf3fb',
           'blue-wash': '#f5f9fc',
+          'blue-line': '#d9e6f1',
           green: '#62bb46',
           'green-dark': '#4f9d37',
           'green-tint': '#eef8ea',

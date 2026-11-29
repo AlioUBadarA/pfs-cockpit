@@ -5,6 +5,7 @@ import KpiCard from '../components/KpiCard'
 import Panel from '../components/Panel'
 import BarList from '../components/BarList'
 import DataTable from '../components/DataTable'
+import { PFS } from '../theme/couleurs'
 
 const MOIS_LABELS = ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc']
 const fmt = (n) => Number(n).toLocaleString('fr-FR') + ' F'
@@ -83,16 +84,16 @@ export default function Forecast() {
       {error && <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3">{error}</div>}
 
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
-        <KpiCard title="Objectif annuel" value={fmt(totalObj)} sub="saisi manuellement" color="#1b75bc" />
-        <KpiCard title="CA contractualisé" value={fmt(contractualiseAnnuel)} sub="engagé via les contrats récurrents" color="#7a6a52" />
-        <KpiCard title="Réalisé" value={fmt(totalReal)} color="#1b75bc" />
+        <KpiCard title="Objectif annuel" value={fmt(totalObj)} sub="saisi manuellement" color={PFS.blue} />
+        <KpiCard title="CA contractualisé" value={fmt(contractualiseAnnuel)} sub="engagé via les contrats récurrents" color={PFS.slate} />
+        <KpiCard title="Réalisé" value={fmt(totalReal)} color={PFS.blue} />
         <KpiCard
           title="Avancement"
           value={avancement != null ? `${avancement}%` : '-'}
           sub="vs objectif manuel"
-          color={avancement == null ? '#8a7f6e' : avancement >= 100 ? '#1b75bc' : avancement >= 70 ? '#F9A825' : '#CC0000'}
+          color={avancement == null ? PFS.slateLight : avancement >= 100 ? PFS.blue : avancement >= 70 ? '#F9A825' : '#CC0000'}
         />
-        <KpiCard title="Projection fin d'année" value={fmt(projectionAnnuelle)} sub="CA YTD ÷ mois écoulés × 12" color="#6b46c1" />
+        <KpiCard title="Projection fin d'année" value={fmt(projectionAnnuelle)} sub="CA YTD ÷ mois écoulés × 12" color={PFS.blueDark} />
       </div>
 
       {!loading && data.length > 0 && (
@@ -104,9 +105,9 @@ export default function Forecast() {
               <YAxis tick={{ fontSize: 11 }} tickFormatter={v => (v / 1000).toFixed(0) + 'k'} />
               <Tooltip formatter={v => Number(v).toLocaleString('fr-FR') + ' F'} />
               <Legend />
-              <Bar dataKey="Objectif" fill="#9E9E9E" radius={[3,3,0,0]} />
-              <Bar dataKey="Contractualisé" fill="#B08968" radius={[3,3,0,0]} />
-              <Bar dataKey="Réalisé"  fill="#2E7D32" radius={[3,3,0,0]} />
+              <Bar dataKey="Objectif" fill={PFS.slateLight} radius={[3,3,0,0]} />
+              <Bar dataKey="Contractualisé" fill={PFS.blue} radius={[3,3,0,0]} />
+              <Bar dataKey="Réalisé"  fill={PFS.green} radius={[3,3,0,0]} />
             </BarChart>
           </ResponsiveContainer>
         </Panel>

@@ -9,6 +9,7 @@ import { LivraisonForm, PaiementProducteurForm, ouvrirPreuvePaddy } from '../com
 import { EtatCompte, LienCompte, Tableau, kg } from '../components/CompteCommun'
 import { formatCFA as fmt, formatDate as fmtDate } from '../utils/format'
 import { useAuth } from '../context/AuthContext'
+import { PFS } from '../theme/couleurs'
 
 // Fiche et compte d'un producteur de paddy. La rizerie lui achète du paddy :
 // elle doit le paddy reçu (kg × prix du contrat) et le comptable le paie avec une preuve.
@@ -51,7 +52,7 @@ export default function ProducteurCompte() {
 
   return (
     <div className="space-y-5">
-      <Link to="/producteurs" className="text-sm text-[#1b75bc]">← Producteurs</Link>
+      <Link to="/producteurs" className="text-sm text-pfs-blue">← Producteurs</Link>
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
           <h2 className="font-display text-xl font-bold text-gray-900">{p.nom}</h2>
@@ -74,7 +75,7 @@ export default function ProducteurCompte() {
       )}
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard title="Paddy reçu" value={kg(r.livre_kg)} sub={`sur ${kg(r.volume_kg)} contractés`} color="#1b75bc" />
+        <KpiCard title="Paddy reçu" value={kg(r.livre_kg)} sub={`sur ${kg(r.volume_kg)} contractés`} color={PFS.blue} />
         <KpiCard title="Dû pour le paddy reçu" value={fmt(r.total_du)} sub={`${r.nb_contrats} contrat(s) · ${fmt(r.valeur_contrats)} au total`} />
         <KpiCard title="Payé par la rizerie" value={fmt(r.total_paye)} sub={r.avance ? `dont ${fmt(r.avance)} d'avance` : `${compte.paiements.length} paiement(s)`} color="#1B5E20" />
         <KpiCard title="Reste à payer" value={fmt(r.reste_a_payer)} sub={r.reste_a_payer ? 'dû au producteur' : 'tout est réglé'} color={r.reste_a_payer ? '#e08e0b' : '#1B5E20'} />
@@ -105,7 +106,7 @@ export default function ProducteurCompte() {
         <Panel title="Paiements faits au producteur">
           <Tableau entetes={['Date', 'Contrat', 'Mode', 'Référence', 'Montant', 'Payé par', 'Preuve']} alignDroite={[4]} vide="Aucun paiement."
             lignes={compte.paiements.map((x) => [fmtDate(x.date), x.piece || '-', x.mode, x.reference || '-', fmt(x.montant), x.paye_par_nom || '-',
-              x.a_preuve ? <button key="p" type="button" onClick={() => voirPreuve(x.id)} className="text-xs font-medium text-[#1b75bc] underline">Voir</button> : <span key="p" className="text-xs text-red-600">Manquante</span>])} />
+              x.a_preuve ? <button key="p" type="button" onClick={() => voirPreuve(x.id)} className="text-xs font-medium text-pfs-blue underline">Voir</button> : <span key="p" className="text-xs text-red-600">Manquante</span>])} />
         </Panel>
       )}
       {onglet === 'contrats' && (

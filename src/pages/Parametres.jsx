@@ -105,7 +105,7 @@ export default function Parametres() {
   if (loading && !data) {
     return (
       <div className="flex justify-center py-16">
-        <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
+        <span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
       </div>
     )
   }
@@ -113,7 +113,7 @@ export default function Parametres() {
   return (
     <div className="space-y-5 max-w-4xl">
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1b75bc]">Rizerie</p>
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-pfs-blue">Rizerie</p>
         <h2 className="font-display text-2xl font-semibold text-gray-900">Paramètres</h2>
         <p className="text-sm text-gray-500 mt-0.5">
           Identité de la rizerie. Elle s'affiche sur le reçu, la facture, le bon de commande et le contrat.
@@ -136,7 +136,7 @@ export default function Parametres() {
               type="button"
               onClick={() => setOnglet(o.key)}
               className={`py-3 text-sm font-medium border-b-2 -mb-px whitespace-nowrap ${
-                onglet === o.key ? 'border-[#1b75bc] text-[#1b75bc]' : 'border-transparent text-gray-600 hover:text-gray-900'
+                onglet === o.key ? 'border-pfs-blue text-pfs-blue' : 'border-transparent text-gray-600 hover:text-gray-900'
               }`}
             >
               {o.label}
@@ -217,7 +217,7 @@ export default function Parametres() {
                 <div className="border border-gray-200 rounded-lg p-5 flex flex-col items-center text-center gap-2">
                   {logo && <img src={logo} alt="" className="max-h-16 max-w-[160px] object-contain" />}
                   <div>
-                    <p className="font-bold text-[#1b75bc] text-lg leading-tight">{form.nom || 'Nom de la rizerie'}</p>
+                    <p className="font-bold text-pfs-blue text-lg leading-tight">{form.nom || 'Nom de la rizerie'}</p>
                     <p className="text-xs text-gray-500 leading-relaxed">
                       {[form.forme_juridique, form.adresse, [form.ville, form.pays].filter(Boolean).join(', '),
                         form.telephone && `Tél : ${form.telephone}`, form.email,

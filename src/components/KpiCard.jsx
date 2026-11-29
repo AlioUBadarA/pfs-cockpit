@@ -1,4 +1,5 @@
-export default function KpiCard({ title, value, sub, color = '#1b75bc', icon }) {
+import { PFS } from '../theme/couleurs'
+export default function KpiCard({ title, value, sub, color = PFS.blue, icon }) {
   return (
     <div className="kpi-card">
       <div className="kpi-label">

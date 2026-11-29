@@ -72,19 +72,19 @@ export default function StatusPage({
   const colors = TONES[tone] || TONES.warning
 
   return (
-    <div className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-[#f7f9fb] text-[#0b2a47]">
+    <div className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-[#f7f9fb] text-pfs-blue-ink">
       {/* Filet dégradé de la charte PFS */}
       <div
-        className="absolute inset-x-0 top-0 z-20 h-1 bg-gradient-to-r from-[#62bb46] via-[#1b75bc] to-[#62bb46]"
+        className="absolute inset-x-0 top-0 z-20 h-1 bg-gradient-to-r from-pfs-green via-pfs-blue to-pfs-green"
         aria-hidden="true"
       />
 
       {/* Décor discret : halos, trame de points et lignes de rizières */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -right-40 -top-36 h-[520px] w-[520px] rounded-full bg-[#1b75bc]/[0.07] blur-3xl" />
-        <div className="absolute -left-44 top-1/3 h-[420px] w-[420px] rounded-full bg-[#62bb46]/[0.09] blur-3xl" />
+        <div className="absolute -right-40 -top-36 h-[520px] w-[520px] rounded-full bg-pfs-blue/[0.07] blur-3xl" />
+        <div className="absolute -left-44 top-1/3 h-[420px] w-[420px] rounded-full bg-pfs-green/[0.09] blur-3xl" />
         <div className="status-grid absolute inset-0" />
-        <FieldPattern className="absolute -bottom-12 right-0 h-[360px] w-[560px] text-[#1b75bc]/[0.09]" />
+        <FieldPattern className="absolute -bottom-12 right-0 h-[360px] w-[560px] text-pfs-blue/[0.09]" />
       </div>
 
       {/* En-tête */}
@@ -93,10 +93,10 @@ export default function StatusPage({
           <img src={pfsIcon} alt="" className="h-full w-full object-contain" />
         </div>
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase leading-tight tracking-[0.14em] text-[#0b2a47] sm:text-[11.5px]">
+          <p className="text-[10px] font-bold uppercase leading-tight tracking-[0.14em] text-pfs-blue-ink sm:text-[11.5px]">
             Partners In Food Solutions
           </p>
-          <p className="font-display text-[20px] font-semibold leading-tight text-[#0b2a47] sm:text-[24px]">
+          <p className="font-display text-[20px] font-semibold leading-tight text-pfs-blue-ink sm:text-[24px]">
             Sales Cockpit
           </p>
         </div>
@@ -139,7 +139,7 @@ export default function StatusPage({
                 id={titleId}
                 ref={headingRef}
                 tabIndex={-1}
-                className="mt-3 font-display text-[clamp(1.85rem,4.6vw,2.7rem)] font-semibold leading-[1.12] tracking-[-0.01em] text-[#0b2a47] outline-none"
+                className="mt-3 font-display text-[clamp(1.85rem,4.6vw,2.7rem)] font-semibold leading-[1.12] tracking-[-0.01em] text-pfs-blue-ink outline-none"
               >
                 {title}
               </h1>
@@ -161,7 +161,7 @@ export default function StatusPage({
           {aside}
 
           <div className="mt-6 flex items-center gap-2 border-t border-[#edf1f4] pt-4 text-[10.5px] uppercase tracking-[0.14em] text-[#93a1ab]">
-            <GrainMark className="h-4 w-4 flex-none text-[#62bb46]" />
+            <GrainMark className="h-4 w-4 flex-none text-pfs-green" />
            Sales Cockpit · Partners In Food Solutions
 
 

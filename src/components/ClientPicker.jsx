@@ -92,14 +92,14 @@ export default function ClientPicker({ value, onChange, required = false, id = '
               key={`${o.type}-${o.id}`}
               type="button"
               onClick={() => choisir(o)}
-              className="w-full text-left px-3 py-2 hover:bg-[#eaf3fb] flex items-center justify-between gap-3"
+              className="w-full text-left px-3 py-2 hover:bg-pfs-blue-tint flex items-center justify-between gap-3"
             >
               <span className="min-w-0">
                 <span className="block text-sm font-medium text-gray-900 truncate">{o.nom}</span>
                 {o.info && <span className="block text-[11px] text-gray-500 truncate">{o.info}</span>}
               </span>
               <span className={`text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 shrink-0 ${
-                o.type === 'prospect' ? 'text-amber-700 bg-amber-50' : 'text-[#1b75bc] bg-[#eaf3fb]'
+                o.type === 'prospect' ? 'text-amber-700 bg-amber-50' : 'text-pfs-blue bg-pfs-blue-tint'
               }`}>
                 {o.type === 'prospect' ? 'Prospect' : (o.statut || 'Client')}
               </span>

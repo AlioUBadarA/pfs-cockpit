@@ -199,7 +199,7 @@ export default function DepotVente() {
       <div className="grid grid-cols-3 gap-3">
         <div className="card text-center">
           <p className="text-xs text-gray-500 mb-1">Dépôts en cours</p>
-          <p className="text-2xl font-bold text-[#1b75bc]">{depotsEnCours}</p>
+          <p className="text-2xl font-bold text-pfs-blue">{depotsEnCours}</p>
         </div>
         <div className="card text-center">
           <p className="text-xs text-gray-500 mb-1">Total dépôts</p>
@@ -224,7 +224,7 @@ export default function DepotVente() {
       {/* Tableau */}
       <div className="card p-0 overflow-x-auto">
         {loading ? (
-          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" /></div>
+          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" /></div>
         ) : visibleItems.length === 0 ? (
           <div className="text-center py-12 text-gray-400">
             <p className="text-sm mb-3">{filterStatut ? 'Aucun dépôt pour ce statut' : 'Aucun dépôt enregistré'}</p>
@@ -307,7 +307,7 @@ export default function DepotVente() {
                   </div>
                 ))}
                 <div className="flex items-center justify-between">
-                  <button type="button" className="text-sm font-medium text-[#1b75bc]" onClick={() => setLignes((prev) => [...prev, LIGNE_INIT()])}>
+                  <button type="button" className="text-sm font-medium text-pfs-blue" onClick={() => setLignes((prev) => [...prev, LIGNE_INIT()])}>
                     + Ajouter un produit
                   </button>
                   <span className="text-sm text-gray-600">Valeur déposée : <strong>{fmt(totalDepot)}</strong></span>
@@ -378,7 +378,7 @@ export default function DepotVente() {
       {/* Rapports périodiques (mouvements) d'un dépôt */}
       <Modal open={!!movModal} onClose={() => setMovModal(null)} title={`Rapports · ${movModal?.client_nom || ''}`} width="max-w-2xl">
         {movLoading ? (
-          <div className="flex justify-center py-8"><span className="w-6 h-6 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" /></div>
+          <div className="flex justify-center py-8"><span className="w-6 h-6 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" /></div>
         ) : movDetail ? (
           <div className="space-y-4">
             <div className="grid grid-cols-4 gap-2">
@@ -388,7 +388,7 @@ export default function DepotVente() {
               </div>
               <div className="card text-center py-2">
                 <p className="text-[10px] text-gray-500">Vendu déclaré</p>
-                <p className="text-sm font-bold text-[#1b75bc]">{fmtQ(movDetail.quantite_vendue)}</p>
+                <p className="text-sm font-bold text-pfs-blue">{fmtQ(movDetail.quantite_vendue)}</p>
               </div>
               <div className="card text-center py-2">
                 <p className="text-[10px] text-gray-500">Solde restant</p>

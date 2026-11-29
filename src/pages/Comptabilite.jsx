@@ -101,7 +101,7 @@ export default function Comptabilite() {
             key={t.key}
             onClick={() => setTab(t.key)}
             className={`px-3 py-2 text-sm font-medium border-b-2 -mb-px ${
-              tab === t.key ? 'border-[#1b75bc] text-[#1b75bc]' : 'border-transparent text-gray-500 hover:text-gray-700'
+              tab === t.key ? 'border-pfs-blue text-pfs-blue' : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >
             {t.label}
@@ -112,7 +112,7 @@ export default function Comptabilite() {
       <div className="card p-0 overflow-x-auto">
         {loading ? (
           <div className="flex justify-center py-10">
-            <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
+            <span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
           </div>
         ) : rows.length === 0 ? (
           <p className="text-sm text-gray-400 text-center py-10">Aucun encaissement dans cette liste</p>
@@ -140,7 +140,7 @@ export default function Comptabilite() {
                   <td className="table-cell whitespace-nowrap text-xs text-gray-500">{r.reference || '-'}</td>
                   <td className="table-cell whitespace-nowrap">
                     {r.a_preuve ? (
-                      <button type="button" onClick={() => voirPreuve(r.id)} className="text-xs font-medium text-[#1b75bc] underline">Voir</button>
+                      <button type="button" onClick={() => voirPreuve(r.id)} className="text-xs font-medium text-pfs-blue underline">Voir</button>
                     ) : r.mode && r.mode !== 'Espèces' ? (
                       <span className="text-xs text-red-600">Manquante</span>
                     ) : (
@@ -167,7 +167,7 @@ export default function Comptabilite() {
                         <button
                           disabled={busyId === r.id}
                           onClick={() => valider(r.id)}
-                          className="text-xs font-medium text-white bg-[#62bb46] hover:bg-[#559f3c] rounded px-2.5 py-1 disabled:opacity-50"
+                          className="text-xs font-medium text-white bg-pfs-green hover:bg-[#559f3c] rounded px-2.5 py-1 disabled:opacity-50"
                         >
                           Valider
                         </button>

@@ -133,7 +133,7 @@ export default function ContratsPaddy() {
       <div className="grid grid-cols-3 gap-3">
         <div className="card text-center">
           <p className="text-xs text-gray-500 mb-1">Producteurs actifs</p>
-          <p className="text-2xl font-bold text-[#1b75bc]">{items.filter(i => i.statut === 'Actif').length}</p>
+          <p className="text-2xl font-bold text-pfs-blue">{items.filter(i => i.statut === 'Actif').length}</p>
         </div>
         <div className="card text-center">
           <p className="text-xs text-gray-500 mb-1">Paddy contractualisé</p>
@@ -158,7 +158,7 @@ export default function ContratsPaddy() {
       {/* Tableau */}
       <div className="card p-0 overflow-x-auto">
         {loading ? (
-          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" /></div>
+          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" /></div>
         ) : visibleItems.length === 0 ? (
           <div className="text-center py-12 text-gray-400">
             <p className="text-sm mb-3">{filterStatut ? 'Aucun contrat pour ce statut' : 'Aucun contrat paddy enregistré'}</p>

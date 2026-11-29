@@ -4,6 +4,7 @@ import KpiCard from '../components/KpiCard'
 import { LienCompte, kg } from '../components/CompteCommun'
 import { PaiementProducteurForm } from '../components/AchatPaddy'
 import { formatCFA as fmt, formatDate as fmtDate } from '../utils/format'
+import { PFS } from '../theme/couleurs'
 
 // Paiements aux producteurs de paddy : ce que la rizerie doit, par date de paiement prévue.
 // Le comptable paie depuis cette page, avec le mode et la preuve.
@@ -28,7 +29,7 @@ export default function PaiementsProducteurs() {
 
   if (!data) return error
     ? <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3">{error}</div>
-    : <div className="flex justify-center py-16"><span className="w-8 h-8 border-4 border-[#388E3C] border-t-transparent rounded-full animate-spin" /></div>
+    : <div className="flex justify-center py-16"><span className="w-8 h-8 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" /></div>
 
   const lignes = data.lignes
   const total = (f) => lignes.filter(f).reduce((s, l) => s + l.reste_a_payer, 0)
@@ -45,7 +46,7 @@ export default function PaiementsProducteurs() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <KpiCard title="En retard" value={fmt(total((l) => l.etat === 'en_retard'))} sub={`${lignes.filter((l) => l.etat === 'en_retard').length} livraison(s)`} color="#CC0000" />
         <KpiCard title={`À payer dans ${data.alerte_jours} jours`} value={fmt(total((l) => l.etat === 'proche'))} sub={`${lignes.filter((l) => l.etat === 'proche').length} livraison(s)`} color="#e08e0b" />
-        <KpiCard title="Total dû aux producteurs" value={fmt(total(() => true))} sub={`${lignes.length} livraison(s) à payer`} color="#1b75bc" />
+        <KpiCard title="Total dû aux producteurs" value={fmt(total(() => true))} sub={`${lignes.length} livraison(s) à payer`} color={PFS.blue} />
       </div>
 
       <div className="card overflow-x-auto p-0">
@@ -67,7 +68,7 @@ export default function PaiementsProducteurs() {
                   <td className="table-cell text-right font-semibold">{fmt(l.reste_a_payer)}{l.regle > 0 && <div className="text-[10.5px] text-gray-400">déjà payé {fmt(l.regle)}</div>}</td>
                   <td className="table-cell"><span className={`text-[11px] font-semibold rounded px-2 py-0.5 ${ETAT[l.etat][1]}`}>{ETAT[l.etat][0]}</span></td>
                   <td className="table-cell">
-                    {data.peut_payer && <button onClick={() => setCible(l)} className="text-xs font-semibold text-[#1b75bc] hover:underline">Payer</button>}
+                    {data.peut_payer && <button onClick={() => setCible(l)} className="text-xs font-semibold text-pfs-blue hover:underline">Payer</button>}
                   </td>
                 </tr>
               ))}

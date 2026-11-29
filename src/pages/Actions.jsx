@@ -63,7 +63,7 @@ export default function Actions() {
 
   if (loading) return (
     <div className="flex justify-center py-16">
-      <span className="w-8 h-8 border-4 border-[#388E3C] border-t-transparent rounded-full animate-spin" />
+      <span className="w-8 h-8 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
     </div>
   )
 
@@ -140,7 +140,7 @@ export default function Actions() {
                 {responsable && !a.traitee && tacheDepuisAlerte(a) && (
                   <button
                     onClick={() => { setInfo(''); setAssigner(tacheDepuisAlerte(a)) }}
-                    className="text-xs font-semibold px-2.5 py-1.5 rounded-md border flex-none bg-white text-[#1b75bc] border-[#1b75bc]"
+                    className="text-xs font-semibold px-2.5 py-1.5 rounded-md border flex-none bg-white text-pfs-blue border-pfs-blue"
                   >
                     Assigner
                   </button>

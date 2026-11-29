@@ -63,7 +63,7 @@ body {
   .btn-brand:hover { background-color: var(--cc-accent-dark); }
 
   .btn-secondary {
-    @apply bg-white hover:bg-[#f5f9fc] text-[#0b2a47] font-medium px-4 py-2 rounded-lg border border-[#c9dbea] transition-colors duration-150 cursor-pointer;
+    @apply bg-white hover:bg-pfs-blue-wash text-pfs-blue-ink font-medium px-4 py-2 rounded-lg border border-[#c9dbea] transition-colors duration-150 cursor-pointer;
   }
 
   .btn-danger {
@@ -82,7 +82,7 @@ body {
   }
 
   .input {
-    @apply w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1b75bc] focus:border-transparent;
+    @apply w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pfs-blue focus:border-transparent;
   }
 
   .label {

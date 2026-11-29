@@ -9,6 +9,7 @@ import { formatCFA as fmt, formatDate as fmtDate } from '../utils/format'
 import { emetteur } from '../utils/entreprise'
 import { printReleveClient } from '../utils/printDocument'
 import { Badge, EtatCompte, LienCompte, STATUT_TACHE, STATUT_VENTE, STATUT_VERS, Tableau, kg } from '../components/CompteCommun'
+import { PFS } from '../theme/couleurs'
 
 // Compte d'un client : tout ce qu'il a fait avec la rizerie, comme un compte en banque.
 
@@ -43,7 +44,7 @@ export default function ClientCompte() {
 
   return (
     <div className="space-y-5">
-      <Link to="/clients" className="text-sm text-[#1b75bc]">← Clients</Link>
+      <Link to="/clients" className="text-sm text-pfs-blue">← Clients</Link>
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
           <h2 className="font-display text-xl font-bold text-gray-900">{c.nom}</h2>
@@ -65,11 +66,11 @@ export default function ClientCompte() {
       )}
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard title="Total des achats" value={fmt(r.total_achats)} sub={`${r.nb_ventes} vente(s) · panier moyen ${fmt(r.panier_moyen)}`} color="#1b75bc" />
+        <KpiCard title="Total des achats" value={fmt(r.total_achats)} sub={`${r.nb_ventes} vente(s) · panier moyen ${fmt(r.panier_moyen)}`} color={PFS.blue} />
         <KpiCard title="Encaissé" value={fmt(r.total_encaisse)} sub={r.en_attente_validation ? `${fmt(r.en_attente_validation)} à valider` : 'validé'} color="#1B5E20" />
         <KpiCard title="Solde dû" value={fmt(r.solde_du)} sub={r.en_retard ? `dont ${fmt(r.en_retard)} en retard` : 'aucun retard'} color={r.en_retard ? '#CC0000' : '#e08e0b'} />
         {r.nb_depots
-          ? <KpiCard title="Stock en dépôt" value={kg(r.stock_en_depot)} sub={`${fmt(r.valeur_stock_en_depot)} · ${r.nb_depots} dépôt(s)`} color="#6a1b9a" />
+          ? <KpiCard title="Stock en dépôt" value={kg(r.stock_en_depot)} sub={`${fmt(r.valeur_stock_en_depot)} · ${r.nb_depots} dépôt(s)`} color={PFS.blueDark} />
           : <KpiCard title="Client depuis" value={r.premiere_vente ? fmtDate(r.premiere_vente) : '-'} sub={r.derniere_vente ? `dernier achat le ${fmtDate(r.derniere_vente)}` : 'aucun achat'} />}
       </div>
 

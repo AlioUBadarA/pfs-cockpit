@@ -5,13 +5,14 @@ import BarList from '../components/BarList'
 import KpiCard from '../components/KpiCard'
 import DataTable from '../components/DataTable'
 import { formatDate as fmtDate } from '../utils/format'
+import { PFS } from '../theme/couleurs'
 
 const fmt = (n) => Number(n || 0).toLocaleString('fr-FR') + ' F'
 const today = () => new Date().toISOString().slice(0, 10)
 const daysAgo = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10)
 const monthStart = () => today().slice(0, 7) + '-01'
 
-const MODE_COLOR = { 'Espèces': '#1B5E20', 'Virement': '#5a6b7a', 'Chèque': '#F9A825', 'Mobile Money': '#7a6a52' }
+const MODE_COLOR = { 'Espèces': '#1B5E20', 'Virement': '#5a6b7a', 'Chèque': '#F9A825', 'Mobile Money': PFS.slate }
 
 export default function Journal() {
   const [from, setFrom] = useState(today())
@@ -37,8 +38,8 @@ export default function Journal() {
 
   const encMode = {}; versements.forEach((v) => { const md = v.mode || 'Autre'; encMode[md] = (encMode[md] || 0) + Number(v.montant) })
   const venteMode = {}; ventes.forEach((v) => { const md = v.mode || 'Autre'; venteMode[md] = (venteMode[md] || 0) + Number(v.montant) })
-  const encBars = Object.entries(encMode).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, val: v, disp: fmt(v), color: MODE_COLOR[k] || '#9a8f7e' }))
-  const venteBars = Object.entries(venteMode).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, val: v, disp: fmt(v), color: MODE_COLOR[k] || '#9a8f7e' }))
+  const encBars = Object.entries(encMode).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, val: v, disp: fmt(v), color: MODE_COLOR[k] || PFS.slateLight }))
+  const venteBars = Object.entries(venteMode).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, val: v, disp: fmt(v), color: MODE_COLOR[k] || PFS.slateLight }))
   const topMode = encBars[0]?.label || '-'
 
   const presetBtn = (label, f, t) => {
@@ -79,7 +80,7 @@ export default function Journal() {
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <KpiCard title="CA vendu (période)" value={fmt(caVendu)} sub={`${ventes.length} ventes saisies`} color="#1b75bc" />
+        <KpiCard title="CA vendu (période)" value={fmt(caVendu)} sub={`${ventes.length} ventes saisies`} color={PFS.blue} />
         <KpiCard title="Encaissé (période)" value={fmt(encaisse)} sub={`${versements.length} versements`} color="#1B5E20" />
         <KpiCard title="Moyen principal" value={topMode} sub="le plus encaissé" />
         <KpiCard title="Reste sur ventes" value={fmt(resteVentes)} sub="non encore encaissé" color="#F9A825" />
@@ -87,7 +88,7 @@ export default function Journal() {
 
       {loading ? (
         <div className="flex justify-center py-10">
-          <span className="w-7 h-7 border-4 border-[#388E3C] border-t-transparent rounded-full animate-spin" />
+          <span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
         </div>
       ) : (ventes.length + versements.length) === 0 ? (
         <div className="card text-center py-10 text-gray-400">

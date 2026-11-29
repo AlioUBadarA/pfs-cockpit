@@ -10,6 +10,7 @@ import PasswordField from '../components/PasswordField'
 import { useAuth } from '../context/AuthContext'
 import { askConfirm } from '../utils/askConfirm'
 import { LienCompte } from '../components/CompteCommun'
+import { PFS } from '../theme/couleurs'
 
 const fmt = (n) => Number(n || 0).toLocaleString('fr-FR') + ' F'
 
@@ -43,7 +44,7 @@ function EquipeRow({ cells, aligns, highlighted }) {
           return (
             <td key={ci} className="table-cell tabular-nums" style={{ textAlign: align, color: cell.c, fontWeight: cell.bold ? 700 : undefined }}>
               <div>{cell.v}</div>
-              {cell.sub && <div className="text-[10.5px] mt-0.5" style={{ color: '#a39988' }}>{cell.sub}</div>}
+              {cell.sub && <div className="text-[10.5px] mt-0.5" style={{ color: PFS.slateLight }}>{cell.sub}</div>}
             </td>
           )
         }
@@ -214,7 +215,7 @@ export default function Equipe() {
     fmt(v.forecast),
     { v: fmt(v.marge), sub: v.ca_total ? `${Math.round(v.marge / v.ca_total * 100)} %` : '' },
     { v: `${v.nb_clients} cli.`, sub: `${v.nb_ventes} cmd` },
-    { v: fmt(v.creances), c: v.creances > 0 ? '#CC0000' : '#8a7f6e' },
+    { v: fmt(v.creances), c: v.creances > 0 ? '#CC0000' : PFS.slateLight },
     {
       v: (
         <KebabMenu
@@ -245,7 +246,7 @@ export default function Equipe() {
       )}
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <KpiCard title="Équipe commerciale" value={vendeurs.length} sub={`${managers.length} manager(s)`} color="#1b75bc" />
+        <KpiCard title="Équipe commerciale" value={vendeurs.length} sub={`${managers.length} manager(s)`} color={PFS.blue} />
         <KpiCard title="Objectif groupe" value={fmt(objAnnuelGroupe)} sub="annuel cumulé" />
         <KpiCard title="Réalisé YTD" value={fmt(caYTDGroupe)} sub={`${Math.round(tauxAtteinteGroupe)} % d'atteinte`} color={tauxAtteinteGroupe >= 100 ? '#1B5E20' : '#F9A825'} />
         <KpiCard title="Projection groupe" value={fmt(forecastGroupe)} sub="projection fin d'année" />
@@ -254,7 +255,7 @@ export default function Equipe() {
       <Panel title="Performance individuelle" sub="trié par équipe · objectif · réalisé · écart · forecast · marge · créances">
         {loading ? (
           <div className="flex justify-center py-10">
-            <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
+            <span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
           </div>
         ) : vendeurs.length === 0 ? (
           <div className="text-center py-10">
@@ -386,7 +387,7 @@ export default function Equipe() {
         {teamModal && (
           <div className="space-y-4">
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-              <KpiCard title="CA cumulé YTD" value={fmt(teamModal.ca_ytd)} sub={`objectif ${fmt(teamModal.obj_annuel)}`} color="#1b75bc" />
+              <KpiCard title="CA cumulé YTD" value={fmt(teamModal.ca_ytd)} sub={`objectif ${fmt(teamModal.obj_annuel)}`} color={PFS.blue} />
               <KpiCard
                 title="Atteinte"
                 value={`${Math.round(teamModal.taux_atteinte)} %`}

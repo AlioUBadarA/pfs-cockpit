@@ -1,6 +1,7 @@
+import { PFS } from '../theme/couleurs'
 // Liste de barres horizontales proportionnelles (classements, répartitions).
 // items: [{ label, val, disp, color, rank }]
-export default function BarList({ items, color = '#1b75bc', labelWidth = '150px', dense = false }) {
+export default function BarList({ items, color = PFS.blue, labelWidth = '150px', dense = false }) {
   if (!items.length) return <p className="text-sm text-gray-400 py-2">Aucune donnée.</p>
   const max = Math.max(1, ...items.map((i) => i.val))
   return (

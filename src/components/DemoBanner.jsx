@@ -25,7 +25,7 @@ export default function DemoBanner() {
   }
 
   return (
-    <div className="bg-[#1b75bc] text-white px-4 py-2 flex items-center justify-between gap-3 flex-wrap text-sm">
+    <div className="bg-pfs-blue text-white px-4 py-2 flex items-center justify-between gap-3 flex-wrap text-sm">
       <div className="flex items-center gap-2 min-w-0">
         <span className="text-[10px] font-bold uppercase tracking-wide bg-white/20 rounded-full px-2 py-0.5 flex-none">Démo</span>
         <span className="truncate">
@@ -42,7 +42,7 @@ export default function DemoBanner() {
         </button>
         <button
           onClick={handleQuit}
-          className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white text-[#1b75bc] hover:bg-gray-100 transition-colors"
+          className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white text-pfs-blue hover:bg-gray-100 transition-colors"
         >
           Quitter la démo
         </button>

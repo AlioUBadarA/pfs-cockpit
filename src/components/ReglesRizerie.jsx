@@ -36,11 +36,11 @@ function Cases({ options, valeurs, onChange, disabled }) {
         const actif = valeurs.includes(o)
         return (
           <label key={o} className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm cursor-pointer ${
-            actif ? 'border-[#1b75bc] bg-[#eaf3fb] text-[#1b75bc]' : 'border-gray-300 text-gray-600'
+            actif ? 'border-pfs-blue bg-pfs-blue-tint text-pfs-blue' : 'border-gray-300 text-gray-600'
           } ${disabled ? 'opacity-60 cursor-default' : ''}`}>
             <input
               type="checkbox"
-              className="accent-[#1b75bc]"
+              className="accent-pfs-blue"
               checked={actif}
               disabled={disabled}
               onChange={() => onChange(actif ? valeurs.filter((v) => v !== o) : options.filter((x) => valeurs.includes(x) || x === o))}
@@ -156,7 +156,7 @@ export default function ReglesRizerie({ regles, peutModifier, onEnregistre }) {
       <section className="space-y-3">
         <h3 className="font-semibold text-gray-900">Validation et prix</h3>
         <label className={`flex items-start gap-3 text-sm ${off ? 'opacity-70' : ''}`}>
-          <input type="checkbox" className="mt-1 accent-[#1b75bc]" checked={r.validation_responsables} disabled={off}
+          <input type="checkbox" className="mt-1 accent-pfs-blue" checked={r.validation_responsables} disabled={off}
             onChange={(e) => set('validation_responsables')(e.target.checked)} />
           <span>
             <span className="font-medium text-gray-800">Les responsables valident aussi les encaissements</span>

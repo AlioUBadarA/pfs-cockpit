@@ -6,6 +6,7 @@ import {
 import api from '../../services/api'
 import KpiCard from '../../components/KpiCard'
 import { formatDate as fmtDate } from '../../utils/format'
+import { PFS } from '../../theme/couleurs'
 
 const fmtHeure = (d) => d ? new Date(d).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '-'
 const fmtDateCourt = (d) => {
@@ -15,10 +16,10 @@ const fmtDateCourt = (d) => {
 }
 
 const ROLE_LABELS = {
-  rizier:     { label: 'Rizier',     color: '#1b75bc' },
-  vendeur:    { label: 'Vendeur',    color: '#62bb46' },
+  rizier:     { label: 'Rizier',     color: PFS.blue },
+  vendeur:    { label: 'Vendeur',    color: PFS.green },
   manager:    { label: 'Manager',    color: '#F9A825' },
-  directeur:  { label: 'Directeur', color: '#0f4c81' },
+  directeur:  { label: 'Directeur', color: PFS.blueDark },
   support:    { label: 'Support',    color: '#4a9bd6' },
   superadmin: { label: 'Admin',      color: '#CC0000' },
 }
@@ -38,8 +39,8 @@ function CustomTooltip({ active, payload, label }) {
   return (
     <div className="bg-white border border-gray-200 rounded-lg shadow-lg px-3 py-2 text-xs">
       <p className="font-semibold text-gray-700 mb-1">{label}</p>
-      <p style={{ color: '#1b75bc' }}>{payload[0]?.value} connexion{payload[0]?.value > 1 ? 's' : ''}</p>
-      {payload[1] && <p style={{ color: '#62bb46' }}>{payload[1]?.value} utilisateur{payload[1]?.value > 1 ? 's' : ''} distinct{payload[1]?.value > 1 ? 's' : ''}</p>}
+      <p style={{ color: PFS.blue }}>{payload[0]?.value} connexion{payload[0]?.value > 1 ? 's' : ''}</p>
+      {payload[1] && <p style={{ color: PFS.green }}>{payload[1]?.value} utilisateur{payload[1]?.value > 1 ? 's' : ''} distinct{payload[1]?.value > 1 ? 's' : ''}</p>}
     </div>
   )
 }
@@ -110,16 +111,16 @@ export default function AdminConnexions() {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <span className="w-8 h-8 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
+          <span className="w-8 h-8 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
         </div>
       ) : data && (
         <>
           {/* KPIs */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <KpiCard title="Aujourd'hui"       value={data.kpi.aujourd_hui}       icon="📅" color="#1b75bc" />
-            <KpiCard title="Utilisateurs uniques (auj.)" value={data.kpi.uniques_aujourd_hui} icon="👤" color="#62bb46" />
+            <KpiCard title="Aujourd'hui"       value={data.kpi.aujourd_hui}       icon="📅" color={PFS.blue} />
+            <KpiCard title="Utilisateurs uniques (auj.)" value={data.kpi.uniques_aujourd_hui} icon="👤" color={PFS.green} />
             <KpiCard title="Cette semaine"     value={data.kpi.cette_semaine}     icon="📆" color="#F9A825" />
-            <KpiCard title="Ce mois"           value={data.kpi.ce_mois}           icon="🗓" color="#0f4c81" />
+            <KpiCard title="Ce mois"           value={data.kpi.ce_mois}           icon="🗓" color={PFS.blueDark} />
           </div>
 
           {/* Graphique 30 jours */}
@@ -131,13 +132,13 @@ export default function AdminConnexions() {
                 <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#9ca3af' }} tickLine={false} axisLine={false} interval={2} />
                 <YAxis tick={{ fontSize: 10, fill: '#9ca3af' }} tickLine={false} axisLine={false} allowDecimals={false} />
                 <Tooltip content={<CustomTooltip />} />
-                <Bar dataKey="connexions"   name="Connexions"         fill="#1b75bc" radius={[3,3,0,0]} maxBarSize={20} />
-                <Bar dataKey="utilisateurs" name="Utilisateurs uniques" fill="#62bb46" radius={[3,3,0,0]} maxBarSize={20} />
+                <Bar dataKey="connexions"   name="Connexions"         fill={PFS.blue} radius={[3,3,0,0]} maxBarSize={20} />
+                <Bar dataKey="utilisateurs" name="Utilisateurs uniques" fill={PFS.green} radius={[3,3,0,0]} maxBarSize={20} />
               </BarChart>
             </ResponsiveContainer>
             <div className="flex gap-4 mt-2 text-xs text-gray-500">
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm bg-[#1b75bc] inline-block"/>Connexions</span>
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm bg-[#62bb46] inline-block"/>Utilisateurs distincts</span>
+              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm bg-pfs-blue inline-block"/>Connexions</span>
+              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm bg-pfs-green inline-block"/>Utilisateurs distincts</span>
             </div>
           </div>
 

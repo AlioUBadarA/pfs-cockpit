@@ -204,11 +204,11 @@ export default function NouvelleVente() {
     <form onSubmit={enregistrer} className="space-y-5">
       <div className="flex items-end justify-between gap-3 flex-wrap">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1b75bc]">Ventes</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-pfs-blue">Ventes</p>
           <h2 className="font-display text-2xl font-semibold text-gray-900">Nouvelle vente</h2>
           <p className="text-sm text-gray-500 mt-0.5">Choisissez les produits, le client et le mode de paiement.</p>
         </div>
-        <Link to="/ventes" className="text-sm font-medium text-gray-700 hover:text-[#1b75bc]">← Ventes</Link>
+        <Link to="/ventes" className="text-sm font-medium text-gray-700 hover:text-pfs-blue">← Ventes</Link>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-5 items-start">
@@ -227,7 +227,7 @@ export default function NouvelleVente() {
                 type="button"
                 onClick={() => setFiltre(f.key)}
                 className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
-                  filtre === f.key ? 'bg-[#1b75bc] border-[#1b75bc] text-white' : 'bg-white border-gray-300 text-gray-600 hover:bg-gray-50'
+                  filtre === f.key ? 'bg-pfs-blue border-pfs-blue text-white' : 'bg-white border-gray-300 text-gray-600 hover:bg-gray-50'
                 }`}
               >
                 {f.label}
@@ -237,7 +237,7 @@ export default function NouvelleVente() {
 
           {loadingProduits ? (
             <div className="flex justify-center py-10">
-              <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
+              <span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
             </div>
           ) : produits.length === 0 ? (
             <p className="text-sm text-amber-700 text-center py-10">Aucun produit au catalogue. Demandez à votre manager d'en ajouter.</p>
@@ -254,19 +254,19 @@ export default function NouvelleVente() {
                     type="button"
                     onClick={() => ajouter(p)}
                     className={`text-center rounded-lg border p-3 flex flex-col items-center gap-1.5 transition-colors ${
-                      dansPanier ? 'border-[#1b75bc] bg-[#f5f9fd]' : 'border-gray-200 bg-white hover:border-[#1b75bc]'
+                      dansPanier ? 'border-pfs-blue bg-[#f5f9fd]' : 'border-gray-200 bg-white hover:border-pfs-blue'
                     }`}
                   >
                     <span className="w-9 h-9 rounded-lg bg-gray-100 text-gray-500 flex items-center justify-center"><IconSac /></span>
                     <span className="text-[13px] font-semibold text-gray-900 leading-tight">{p.nom}</span>
-                    <span className="text-sm font-bold text-[#1b75bc] tabular-nums">
+                    <span className="text-sm font-bold text-pfs-blue tabular-nums">
                       {p.prix_kg ? `${Number(p.prix_kg).toLocaleString('fr-FR')} F/kg` : 'Prix libre'}
                     </span>
                     <span className="flex items-center gap-1 flex-wrap justify-center">
                       {p.ref && <span className="text-[10px] text-gray-500 bg-gray-100 rounded px-1.5 py-0.5">{p.ref}</span>}
                       {t && <span className={`text-[10px] rounded px-1.5 py-0.5 ${t.className}`}>{t.label}</span>}
                     </span>
-                    {dansPanier && <span className="text-[10.5px] font-semibold text-[#1b75bc]">{Number(dansPanier.quantite).toLocaleString('fr-FR')} kg au panier</span>}
+                    {dansPanier && <span className="text-[10.5px] font-semibold text-pfs-blue">{Number(dansPanier.quantite).toLocaleString('fr-FR')} kg au panier</span>}
                   </button>
                 )
               })}

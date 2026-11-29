@@ -13,6 +13,7 @@ import PasswordField from '../../components/PasswordField'
 import { useAuth } from '../../context/AuthContext'
 import AdminConnexionsRiziers from './AdminConnexionsRiziers'
 import AdminSuspensions from './AdminSuspensions'
+import { PFS } from '../../theme/couleurs'
 
 const fmtDate = (d) => d ? new Date(d).toLocaleDateString('fr-FR') : 'jamais'
 import { fmtPays } from '../../utils/pays'
@@ -242,7 +243,7 @@ export default function AdminDashboard() {
     return acc
   }, {})
 
-  const RIZERIE_COLORS = ['#1b75bc', '#62bb46', '#0f4c81', '#4a9bd6', '#0b2a47', '#8fb9dc', '#5f7488']
+  const RIZERIE_COLORS = [PFS.blue, PFS.green, PFS.blueDark, '#4a9bd6', PFS.blueInk, '#8fb9dc', '#5f7488']
   const rizerieColorMap = rizeries.reduce((acc, r, i) => {
     acc[r.nom] = RIZERIE_COLORS[i % RIZERIE_COLORS.length]
     return acc
@@ -274,10 +275,10 @@ export default function AdminDashboard() {
       {/* KPIs globaux */}
       {stats && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <KpiCard title="Rizeries" value={rizeries.length} icon="🏭" color="#1b75bc" />
-          <KpiCard title="Comptes actifs" value={stats.total_riziers} icon="👤" color="#62bb46" />
-          <KpiCard title="CA global" value={fmt(stats.ca_global)} icon="💰" color="#1b75bc" />
-          <KpiCard title="Comptes suspendus" value={stats.comptes_suspendus} icon="🚫" color={stats.comptes_suspendus > 0 ? '#CC0000' : '#62bb46'} />
+          <KpiCard title="Rizeries" value={rizeries.length} icon="🏭" color={PFS.blue} />
+          <KpiCard title="Comptes actifs" value={stats.total_riziers} icon="👤" color={PFS.green} />
+          <KpiCard title="CA global" value={fmt(stats.ca_global)} icon="💰" color={PFS.blue} />
+          <KpiCard title="Comptes suspendus" value={stats.comptes_suspendus} icon="🚫" color={stats.comptes_suspendus > 0 ? '#CC0000' : PFS.green} />
         </div>
       )}
 
@@ -303,7 +304,7 @@ export default function AdminDashboard() {
           </div>
           {loading ? (
             <div className="flex justify-center py-10">
-              <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
+              <span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
             </div>
           ) : rizeries.length === 0 ? (
             <div className="card text-center py-10">
@@ -335,7 +336,7 @@ export default function AdminDashboard() {
                       <td className="table-cell text-sm text-gray-600">{[r.ville, r.region].filter(Boolean).join(', ') || '-'}</td>
                       <td className="table-cell text-sm">{r.telephone || '-'}</td>
                       <td className="table-cell text-center font-medium">{r.nb_comptes}</td>
-                      <td className="table-cell text-right font-semibold text-[#1b75bc]">{fmt(r.ca_total)}</td>
+                      <td className="table-cell text-right font-semibold text-pfs-blue">{fmt(r.ca_total)}</td>
                       <td className="table-cell text-center whitespace-nowrap">
                         {emploisApp > 0
                           ? <>{emploisApp} <span className={emploisDelta >= 0 ? 'text-green-600' : 'text-red-600'}>({emploisDelta >= 0 ? '+' : ''}{emploisDelta})</span></>
@@ -394,7 +395,7 @@ export default function AdminDashboard() {
             <div className="flex gap-1">
               {[['tous','Tous'], ['actifs','Actifs'], ['suspendus','Suspendus']].map(([v, l]) => (
                 <button key={v} onClick={() => setFilter(v)}
-                  className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${filter === v ? 'bg-[#1b75bc] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>
+                  className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${filter === v ? 'bg-pfs-blue text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>
                   {l}
                 </button>
               ))}
@@ -411,7 +412,7 @@ export default function AdminDashboard() {
 
           {loading ? (
             <div className="flex justify-center py-10">
-              <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
+              <span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
             </div>
           ) : filteredUsers.length === 0 ? (
             <p className="text-sm text-gray-400 text-center py-10">Aucun compte trouvé</p>
@@ -481,7 +482,7 @@ export default function AdminDashboard() {
                             <td className="table-cell">
                               <RoleBadge role={u.role || 'rizier'} />
                             </td>
-                            <td className="table-cell text-right font-medium text-[#1b75bc] text-sm">{fmt(u.ca_total)}</td>
+                            <td className="table-cell text-right font-medium text-pfs-blue text-sm">{fmt(u.ca_total)}</td>
                             <td className="table-cell text-center text-sm">{u.nb_ventes}</td>
                             <td className="table-cell text-xs text-gray-500 whitespace-nowrap">
                               {u.derniere_vente ? fmtDate(u.derniere_vente) : <span className="text-gray-300">jamais</span>}

@@ -38,7 +38,7 @@ export default function PasswordField({ className = '', autoComplete = 'new-pass
         onClick={() => setVisible((v) => !v)}
         aria-label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
         aria-pressed={visible}
-        className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-gray-400 transition-colors duration-150 hover:bg-[#1b75bc]/[0.07] hover:text-[#1b75bc] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1b75bc]/30"
+        className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-gray-400 transition-colors duration-150 hover:bg-pfs-blue/[0.07] hover:text-pfs-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-pfs-blue/30"
       >
         {visible ? <EyeOffIcon /> : <EyeIcon />}
       </button>

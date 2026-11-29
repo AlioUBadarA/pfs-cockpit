@@ -167,7 +167,7 @@ export default function ContratsClients() {
       <div className="grid grid-cols-3 gap-3">
         <div className="card text-center">
           <p className="text-xs text-gray-500 mb-1">Contrats actifs</p>
-          <p className="text-2xl font-bold text-[#1b75bc]">{items.filter(i => i.statut === 'Actif').length}</p>
+          <p className="text-2xl font-bold text-pfs-blue">{items.filter(i => i.statut === 'Actif').length}</p>
         </div>
         <div className="card text-center">
           <p className="text-xs text-gray-500 mb-1">Total contrats</p>
@@ -192,7 +192,7 @@ export default function ContratsClients() {
       {/* Tableau */}
       <div className="card p-0 overflow-x-auto">
         {loading ? (
-          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" /></div>
+          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" /></div>
         ) : visibleItems.length === 0 ? (
           <div className="text-center py-12 text-gray-400">
             <p className="text-sm mb-3">{filterStatut ? 'Aucun contrat pour ce statut' : 'Aucun contrat enregistré'}</p>
@@ -264,8 +264,8 @@ export default function ContratsClients() {
                       onClick={() => toggleProduit(p.nom)}
                       className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
                         sel
-                          ? 'bg-[#1b75bc] text-white border-[#1b75bc]'
-                          : 'bg-white text-gray-600 border-gray-300 hover:border-[#1b75bc]'
+                          ? 'bg-pfs-blue text-white border-pfs-blue'
+                          : 'bg-white text-gray-600 border-gray-300 hover:border-pfs-blue'
                       }`}
                     >
                       {p.nom}{p.prix_kg ? ` · ${Number(p.prix_kg).toLocaleString('fr-FR')} F/kg` : ''}
@@ -291,7 +291,7 @@ export default function ContratsClients() {
           </p>
           {form.quantite_mensuelle && form.prix_unitaire && (
             <div className="bg-green-50 rounded-lg px-3 py-2 text-sm">
-              CA mensuel de référence : <strong className="text-[#1b75bc]">{Number(form.quantite_mensuelle * form.prix_unitaire).toLocaleString('fr-FR')} F</strong>
+              CA mensuel de référence : <strong className="text-pfs-blue">{Number(form.quantite_mensuelle * form.prix_unitaire).toLocaleString('fr-FR')} F</strong>
             </div>
           )}
           <div className="grid grid-cols-2 gap-3">
@@ -332,7 +332,7 @@ export default function ContratsClients() {
       {/* Échéancier mensuel du contrat */}
       <Modal open={!!echModal} onClose={() => setEchModal(null)} title={`Échéancier · ${echModal?.client_nom || ''}`} width="max-w-3xl">
         {echLoading ? (
-          <div className="flex justify-center py-8"><span className="w-6 h-6 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" /></div>
+          <div className="flex justify-center py-8"><span className="w-6 h-6 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" /></div>
         ) : echList.length === 0 ? (
           <p className="text-sm text-gray-400 text-center py-8">Aucune échéance générée.</p>
         ) : (
@@ -366,7 +366,7 @@ export default function ContratsClients() {
                           onBlur={() => saveEcheance(e.id)}
                         />
                       </td>
-                      <td className="table-cell text-right font-semibold text-[#1b75bc]">{fmt(e.montant)}</td>
+                      <td className="table-cell text-right font-semibold text-pfs-blue">{fmt(e.montant)}</td>
                       <td className="table-cell">
                         <input
                           type="date" className="input w-36 py-1 text-sm"
@@ -379,7 +379,7 @@ export default function ContratsClients() {
                       <td className="table-cell">
                         <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${statutColor(e.statut_paiement)}`}>{e.statut_paiement}</span>
                       </td>
-                      <td className="table-cell">{echSaving === e.id && <span className="w-3.5 h-3.5 border-2 border-[#1b75bc] border-t-transparent rounded-full animate-spin inline-block" />}</td>
+                      <td className="table-cell">{echSaving === e.id && <span className="w-3.5 h-3.5 border-2 border-pfs-blue border-t-transparent rounded-full animate-spin inline-block" />}</td>
                     </tr>
                   )
                 })}

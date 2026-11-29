@@ -6,6 +6,7 @@ import Panel from '../components/Panel'
 import PageTabs from '../components/PageTabs'
 import { Badge, EtatCompte, LienCompte, STATUT_TACHE, STATUT_VENTE, STATUT_VERS, Tableau } from '../components/CompteCommun'
 import { formatCFA as fmt, formatDate as fmtDate } from '../utils/format'
+import { PFS } from '../theme/couleurs'
 
 // Compte d'un agent de la rizerie : commercial, manager, directeur, comptable.
 // Ses ventes, ses encaissements, son portefeuille, ses tâches et son équipe.
@@ -40,7 +41,7 @@ export default function AgentCompte() {
 
   return (
     <div className="space-y-5">
-      <button type="button" onClick={() => navigate(-1)} className="text-sm text-[#1b75bc]">← Retour</button>
+      <button type="button" onClick={() => navigate(-1)} className="text-sm text-pfs-blue">← Retour</button>
       <div>
         <h2 className="font-display text-xl font-bold text-gray-900">{a.nom}</h2>
         <p className="text-sm text-gray-500 mt-0.5">
@@ -50,7 +51,7 @@ export default function AgentCompte() {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard title="CA encaissé cette année" value={fmt(r.ca_encaisse_annee)} sub={r.objectif_annee ? `${r.taux_objectif} % de l'objectif (${fmt(r.objectif_annee)})` : "pas d’objectif fixé"} color="#1B5E20" />
-        <KpiCard title="Ventes" value={fmt(r.montant_ventes)} sub={`${r.nb_ventes} vente(s) · ${r.taux_encaissement ?? 0} % encaissé`} color="#1b75bc" />
+        <KpiCard title="Ventes" value={fmt(r.montant_ventes)} sub={`${r.nb_ventes} vente(s) · ${r.taux_encaissement ?? 0} % encaissé`} color={PFS.blue} />
         <KpiCard title="Reste à encaisser" value={fmt(r.encours)} sub={r.en_retard ? `dont ${fmt(r.en_retard)} en retard` : 'aucun retard'} color={r.en_retard ? '#CC0000' : '#e08e0b'} />
         <KpiCard title="Tâches sur 30 jours" value={`${r.taches_faites_30j} / ${r.taches_30j}`} sub={r.taches_en_retard ? `${r.taches_en_retard} en retard` : `${r.visites_30j} activité(s)`} color={r.taches_en_retard ? '#CC0000' : undefined} />
       </div>

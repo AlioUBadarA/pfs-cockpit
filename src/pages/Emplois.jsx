@@ -162,7 +162,7 @@ export default function Emplois() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="card text-center">
           <p className="text-xs text-gray-500 mb-1">Total employés</p>
-          <p className="text-2xl font-bold text-[#1b75bc]">{items.length}</p>
+          <p className="text-2xl font-bold text-pfs-blue">{items.length}</p>
         </div>
         <div className="card text-center">
           <p className="text-xs text-gray-500 mb-1">CDI / CDD</p>
@@ -181,7 +181,7 @@ export default function Emplois() {
       {/* Tableau */}
       <div className="card p-0 overflow-x-auto">
         {loading ? (
-          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" /></div>
+          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" /></div>
         ) : items.length === 0 ? (
           <div className="text-center py-12 text-gray-400">
             <p className="text-sm mb-3">Aucun employé enregistré</p>
@@ -224,7 +224,7 @@ export default function Emplois() {
                   <td className="table-cell">
                     <div className="flex gap-2 flex-wrap">
                       {!item.user_account_id && (
-                        <button onClick={() => openAffect(item)} className="text-xs text-[#1b75bc] hover:text-[#155a8f] font-medium">Affecter</button>
+                        <button onClick={() => openAffect(item)} className="text-xs text-pfs-blue hover:text-[#155a8f] font-medium">Affecter</button>
                       )}
                       <button onClick={() => openEdit(item)} className="text-xs text-blue-600 hover:text-blue-800 font-medium">Éditer</button>
                       <button onClick={() => del(item.id)} className="text-xs text-red-600 hover:text-red-800 font-medium">Suppr.</button>

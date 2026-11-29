@@ -139,7 +139,7 @@ export default function Login() {
     <div className="min-h-[100dvh] w-full bg-[#f7f9fb] md:grid md:grid-cols-[minmax(240px,0.82fr)_minmax(0,1.18fr)] xl:grid-cols-[minmax(340px,0.9fr)_minmax(0,1.1fr)]">
       {/* Panneau gauche : bleu PFS, qui s'estompe vers le blanc à droite. Le vert est réservé au bouton principal. */}
       <aside
-        className="relative hidden min-h-[100dvh] flex-col justify-between overflow-hidden bg-white py-8 pl-7 pr-[38%] text-[#0b2a47] md:sticky md:top-0 md:flex md:h-[100dvh] lg:pl-9 xl:py-10 xl:pl-12"
+        className="relative hidden min-h-[100dvh] flex-col justify-between overflow-hidden bg-white py-8 pl-7 pr-[38%] text-pfs-blue-ink md:sticky md:top-0 md:flex md:h-[100dvh] lg:pl-9 xl:py-10 xl:pl-12"
         aria-label="Présentation de Sales Cockpit"
       >
         <div
@@ -157,7 +157,7 @@ export default function Login() {
             <img src={pfsIcon} alt="" className="h-full w-full object-contain" />
           </div>
           <div className="flex-none">
-            <p className="whitespace-nowrap text-[clamp(11px,1.05vw,15px)] font-bold uppercase leading-tight tracking-[0.1em] text-[#0b2a47]">
+            <p className="whitespace-nowrap text-[clamp(11px,1.05vw,15px)] font-bold uppercase leading-tight tracking-[0.1em] text-pfs-blue-ink">
               Partners In Food Solutions
             </p>
             <p className="mt-0.5 font-display text-[25px] font-semibold leading-tight">
@@ -195,9 +195,9 @@ export default function Login() {
           />
         </div>
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#1b75bc]/[0.06] blur-3xl" />
-          <div className="absolute -left-24 top-1/3 h-64 w-64 rounded-full bg-[#1b75bc]/[0.08] blur-3xl md:hidden" />
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#1b75bc]/20 to-transparent md:hidden" />
+          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-pfs-blue/[0.06] blur-3xl" />
+          <div className="absolute -left-24 top-1/3 h-64 w-64 rounded-full bg-pfs-blue/[0.08] blur-3xl md:hidden" />
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-pfs-blue/20 to-transparent md:hidden" />
         </div>
 
         <div className="login-center relative z-10 flex flex-1 items-center justify-center px-5 py-4 sm:px-8 md:px-10 xl:px-14">
@@ -208,7 +208,7 @@ export default function Login() {
                 <img src={pfsIcon} alt="Partners In Food Solutions" className="h-full w-full object-contain" />
               </div>
               <div className="min-w-0">
-                <p className="font-display text-base font-semibold leading-tight text-[#0b2a47]">
+                <p className="font-display text-base font-semibold leading-tight text-pfs-blue-ink">
                   Sales Cockpit
                 </p>
                 <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gray-400">
@@ -220,11 +220,11 @@ export default function Login() {
             <div className="login-rise login-rise-1">
               <h1
                 id="login-title"
-                className="font-display text-[clamp(2.2rem,3.4vw,2.9rem)] font-semibold leading-tight text-[#0b2a47]"
+                className="font-display text-[clamp(2.2rem,3.4vw,2.9rem)] font-semibold leading-tight text-pfs-blue-ink"
               >
                 Connexion
               </h1>
-              <p className="mt-1 text-[18.5px] font-semibold leading-snug text-[#1b75bc]">
+              <p className="mt-1 text-[18.5px] font-semibold leading-snug text-pfs-blue">
                 Partners In Food Solutions vous souhaite la bienvenue
               </p>
               <p className="mt-1 text-[16px] leading-snug text-[#6b7b87] sm:whitespace-nowrap">
@@ -270,7 +270,7 @@ export default function Login() {
                   E-mail ou téléphone
                 </label>
                 <div className="group relative">
-                  <MailIcon className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-[#93a2ad] transition-colors duration-200 group-focus-within:text-[#1b75bc]" />
+                  <MailIcon className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-[#93a2ad] transition-colors duration-200 group-focus-within:text-pfs-blue" />
                   <input
                     id="identifiant"
                     name="identifiant"
@@ -281,7 +281,7 @@ export default function Login() {
                     onChange={(e) => setForm({ ...form, identifiant: e.target.value })}
                     required
                     autoFocus
-                    className="h-12 w-full rounded-xl border border-[#d8e1e8] bg-[#fbfcfd] pl-11 pr-4 text-[16px] text-[#16212b] outline-none transition-all duration-200 placeholder:text-[#a3b0ba] hover:border-[#c3d0d9] focus:border-[#1b75bc] focus:bg-white focus:ring-4 focus:ring-[#1b75bc]/10"
+                    className="h-12 w-full rounded-xl border border-[#d8e1e8] bg-[#fbfcfd] pl-11 pr-4 text-[16px] text-[#16212b] outline-none transition-all duration-200 placeholder:text-[#a3b0ba] hover:border-[#c3d0d9] focus:border-pfs-blue focus:bg-white focus:ring-4 focus:ring-pfs-blue/10"
                   />
                 </div>
               </div>
@@ -299,14 +299,14 @@ export default function Login() {
                     onClick={() => setShowForgotHelp((v) => !v)}
                     aria-expanded={showForgotHelp}
                     aria-controls="login-forgot-help"
-                    className="rounded text-[14px] font-semibold text-[#1b75bc] transition-colors duration-150 hover:text-[#0f5a93] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1b75bc]/30 focus-visible:ring-offset-2"
+                    className="rounded text-[14px] font-semibold text-pfs-blue transition-colors duration-150 hover:text-[#0f5a93] focus:outline-none focus-visible:ring-2 focus-visible:ring-pfs-blue/30 focus-visible:ring-offset-2"
                   >
                     Mot de passe oublié ?
                   </button>
                 </div>
 
                 <div className="group relative">
-                  <LockIcon className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-[#93a2ad] transition-colors duration-200 group-focus-within:text-[#1b75bc]" />
+                  <LockIcon className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-[#93a2ad] transition-colors duration-200 group-focus-within:text-pfs-blue" />
                   <input
                     id="password"
                     name="password"
@@ -316,14 +316,14 @@ export default function Login() {
                     value={form.password}
                     onChange={(e) => setForm({ ...form, password: e.target.value })}
                     required
-                    className="h-12 w-full rounded-xl border border-[#d8e1e8] bg-[#fbfcfd] pl-11 pr-12 text-[16px] text-[#16212b] outline-none transition-all duration-200 placeholder:text-[#a3b0ba] hover:border-[#c3d0d9] focus:border-[#1b75bc] focus:bg-white focus:ring-4 focus:ring-[#1b75bc]/10"
+                    className="h-12 w-full rounded-xl border border-[#d8e1e8] bg-[#fbfcfd] pl-11 pr-12 text-[16px] text-[#16212b] outline-none transition-all duration-200 placeholder:text-[#a3b0ba] hover:border-[#c3d0d9] focus:border-pfs-blue focus:bg-white focus:ring-4 focus:ring-pfs-blue/10"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
                     aria-pressed={showPassword}
-                    className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#93a2ad] transition-colors duration-150 hover:bg-[#1b75bc]/[0.07] hover:text-[#1b75bc] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1b75bc]/30"
+                    className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#93a2ad] transition-colors duration-150 hover:bg-pfs-blue/[0.07] hover:text-pfs-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-pfs-blue/30"
                   >
                     {showPassword ? <EyeOffIcon className="h-[18px] w-[18px]" /> : <EyeIcon className="h-[18px] w-[18px]" />}
                   </button>
@@ -334,9 +334,9 @@ export default function Login() {
                     id="login-forgot-help"
                     role="region"
                     aria-label="Réinitialisation du mot de passe"
-                    className="login-rise mt-2 flex gap-2.5 rounded-xl border border-[#1b75bc]/15 bg-[#f2f8fc] px-3.5 py-3 text-[13.5px] leading-relaxed text-[#31536d]"
+                    className="login-rise mt-2 flex gap-2.5 rounded-xl border border-pfs-blue/15 bg-[#f2f8fc] px-3.5 py-3 text-[13.5px] leading-relaxed text-[#31536d]"
                   >
-                    <InfoIcon className="mt-0.5 h-4 w-4 flex-none text-[#1b75bc]" />
+                    <InfoIcon className="mt-0.5 h-4 w-4 flex-none text-pfs-blue" />
                     <div>
                       <p className="font-semibold text-[#123d5c]">Réinitialisation par l'administrateur</p>
                       <p className="mt-0.5">
@@ -357,9 +357,9 @@ export default function Login() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="h-4 w-4 cursor-pointer rounded border-[#c3d0d9] accent-[#1b75bc] focus:ring-2 focus:ring-[#1b75bc]/25"
+                  className="h-4 w-4 cursor-pointer rounded border-[#c3d0d9] accent-pfs-blue focus:ring-2 focus:ring-pfs-blue/25"
                 />
-                <span className="transition-colors duration-150 group-hover:text-[#0b2a47]">
+                <span className="transition-colors duration-150 group-hover:text-pfs-blue-ink">
                   Se souvenir de moi
                 </span>
               </label>
@@ -367,7 +367,7 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={loading}
-                className="login-submit group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-3.5 text-[16.5px] font-semibold text-[#0b2a47] transition-colors duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1b75bc]/30 disabled:cursor-not-allowed disabled:opacity-70"
+                className="login-submit group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-3.5 text-[16.5px] font-semibold text-pfs-blue-ink transition-colors duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-pfs-blue/30 disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {loading ? (
                   <span className="h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
@@ -382,7 +382,7 @@ export default function Login() {
             {/* Compte de démonstration */}
             <div className="login-rise login-rise-3 mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-[#cbd8e1] bg-[#f8fafb] px-3.5 py-3">
               <div className="min-w-0 flex-1 basis-[200px]">
-                <p className="text-[15px] font-semibold text-[#0b2a47]">Découvrir la plateforme</p>
+                <p className="text-[15px] font-semibold text-pfs-blue-ink">Découvrir la plateforme</p>
                 <p className="text-[13.5px] leading-snug text-[#6b7b87]">
                   Compte de démonstration, données fictives.
                 </p>
@@ -391,7 +391,7 @@ export default function Login() {
                 type="button"
                 onClick={handleDemo}
                 disabled={loading}
-                className="flex flex-none items-center justify-center gap-2 rounded-lg border border-[#dbe3e9] bg-white px-4 py-2.5 text-[14.5px] font-semibold text-[#31536d] transition-all duration-200 hover:border-[#1b75bc]/40 hover:text-[#1b75bc] hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1b75bc]/30 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex flex-none items-center justify-center gap-2 rounded-lg border border-[#dbe3e9] bg-white px-4 py-2.5 text-[14.5px] font-semibold text-[#31536d] transition-all duration-200 hover:border-pfs-blue/40 hover:text-pfs-blue hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-pfs-blue/30 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <PlayIcon className="h-3.5 w-3.5" />
                 Essayer la démo

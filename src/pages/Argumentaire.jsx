@@ -10,7 +10,7 @@ function Diapo({ d }) {
   return (
     <div className="space-y-4">
       {d.exemple && (
-        <blockquote className="border-l-4 border-[#62bb46] bg-green-50 text-gray-800 rounded-r-lg px-4 py-3 text-[15px] leading-relaxed">
+        <blockquote className="border-l-4 border-pfs-green bg-green-50 text-gray-800 rounded-r-lg px-4 py-3 text-[15px] leading-relaxed">
           « {d.exemple} »
         </blockquote>
       )}
@@ -18,7 +18,7 @@ function Diapo({ d }) {
         <ul className="space-y-2.5">
           {d.points.map((p) => (
             <li key={p} className="flex gap-3 text-[15px] text-gray-800 leading-relaxed">
-              <span className="mt-2 w-2 h-2 rounded-full bg-[#1b75bc] flex-none" aria-hidden="true" />
+              <span className="mt-2 w-2 h-2 rounded-full bg-pfs-blue flex-none" aria-hidden="true" />
               <span>{p}</span>
             </li>
           ))}
@@ -30,7 +30,7 @@ function Diapo({ d }) {
             <thead>
               <tr>
                 {d.tableau.entetes.map((e, i) => (
-                  <th key={i} className="text-left font-semibold text-white bg-[#1b75bc] px-3 py-2 first:rounded-tl-lg last:rounded-tr-lg">{e}</th>
+                  <th key={i} className="text-left font-semibold text-white bg-pfs-blue px-3 py-2 first:rounded-tl-lg last:rounded-tr-lg">{e}</th>
                 ))}
               </tr>
             </thead>
@@ -82,7 +82,7 @@ export default function Argumentaire() {
             role="tab"
             aria-selected={d.im === im}
             onClick={() => aller(debutModule[im])}
-            className={`text-xs font-semibold px-3 py-1.5 rounded-full border ${d.im === im ? 'bg-[#1b75bc] text-white border-[#1b75bc]' : 'bg-white text-gray-600 border-gray-300 hover:border-[#1b75bc]'}`}
+            className={`text-xs font-semibold px-3 py-1.5 rounded-full border ${d.im === im ? 'bg-pfs-blue text-white border-pfs-blue' : 'bg-white text-gray-600 border-gray-300 hover:border-pfs-blue'}`}
           >
             {im + 1}. {m.titre}
           </button>
@@ -90,7 +90,7 @@ export default function Argumentaire() {
       </div>
 
       <section className="card p-0 overflow-hidden" aria-live="polite" aria-label={`Diapositive ${index + 1} sur ${TOUTES.length}`}>
-        <div className="bg-[#1b75bc] text-white px-6 py-5">
+        <div className="bg-pfs-blue text-white px-6 py-5">
           <p className="text-[11px] uppercase tracking-wider text-blue-100 font-semibold">Module {d.im + 1} · {d.module}</p>
           <h3 className="font-display text-2xl font-bold mt-1">{d.titre}</h3>
         </div>
@@ -106,7 +106,7 @@ export default function Argumentaire() {
 
       <div className="flex gap-1 justify-center flex-wrap" aria-hidden="true">
         {TOUTES.map((x, i) => (
-          <button key={i} tabIndex={-1} onClick={() => aller(i)} className={`h-1.5 rounded-full transition-all ${i === index ? 'w-6 bg-[#1b75bc]' : 'w-1.5 bg-gray-300'}`} />
+          <button key={i} tabIndex={-1} onClick={() => aller(i)} className={`h-1.5 rounded-full transition-all ${i === index ? 'w-6 bg-pfs-blue' : 'w-1.5 bg-gray-300'}`} />
         ))}
       </div>
     </div>

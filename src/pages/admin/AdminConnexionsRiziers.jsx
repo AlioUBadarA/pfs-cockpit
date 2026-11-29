@@ -7,6 +7,7 @@ import api from '../../services/api'
 import KpiCard from '../../components/KpiCard'
 
 import { fmtPays, nomPays } from '../../utils/pays'
+import { PFS } from '../../theme/couleurs'
 
 const fmtDateHeure = (d) => d
   ? new Date(d).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
@@ -46,8 +47,8 @@ function CustomTooltip({ active, payload, label }) {
   return (
     <div className="bg-white border border-gray-200 rounded-lg shadow-lg px-3 py-2 text-xs">
       <p className="font-semibold text-gray-700 mb-1">{label}</p>
-      <p style={{ color: '#1b75bc' }}>{nbC} connexion{nbC > 1 ? 's' : ''}</p>
-      <p style={{ color: '#62bb46' }}>{nbR} rizier{nbR > 1 ? 's' : ''} connecté{nbR > 1 ? 's' : ''}</p>
+      <p style={{ color: PFS.blue }}>{nbC} connexion{nbC > 1 ? 's' : ''}</p>
+      <p style={{ color: PFS.green }}>{nbR} rizier{nbR > 1 ? 's' : ''} connecté{nbR > 1 ? 's' : ''}</p>
     </div>
   )
 }
@@ -94,7 +95,7 @@ export default function AdminConnexionsRiziers() {
               key={key}
               onClick={() => setVue(key)}
               className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
-                vue === key ? 'bg-[#1b75bc] text-white font-medium' : 'text-gray-600 hover:bg-gray-50'
+                vue === key ? 'bg-pfs-blue text-white font-medium' : 'text-gray-600 hover:bg-gray-50'
               }`}
             >
               {cfg.label}
@@ -120,20 +121,20 @@ export default function AdminConnexionsRiziers() {
 
       {loading && !data ? (
         <div className="flex justify-center py-16">
-          <span className="w-8 h-8 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
+          <span className="w-8 h-8 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
         </div>
       ) : data && (
         <div className={`space-y-5 transition-opacity ${loading ? 'opacity-50' : ''}`}>
           {/* KPIs */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <KpiCard title="Aujourd'hui"   value={k.jour}    sub={`${k.riziers_jour} rizier${k.riziers_jour > 1 ? 's' : ''}`}       icon="📅" color="#1b75bc" />
+            <KpiCard title="Aujourd'hui"   value={k.jour}    sub={`${k.riziers_jour} rizier${k.riziers_jour > 1 ? 's' : ''}`}       icon="📅" color={PFS.blue} />
             <KpiCard title="Cette semaine" value={k.semaine} sub={`${k.riziers_semaine} rizier${k.riziers_semaine > 1 ? 's' : ''}`} icon="📆" color="#F9A825" />
-            <KpiCard title="Ce mois"       value={k.mois}    sub={`${k.riziers_mois} rizier${k.riziers_mois > 1 ? 's' : ''}`}       icon="🗓" color="#0f4c81" />
+            <KpiCard title="Ce mois"       value={k.mois}    sub={`${k.riziers_mois} rizier${k.riziers_mois > 1 ? 's' : ''}`}       icon="🗓" color={PFS.blueDark} />
             <KpiCard
               title="Riziers actifs ce mois"
               value={`${k.riziers_mois} / ${k.total_riziers}`}
               sub={k.total_riziers ? `${Math.round(k.riziers_mois * 100 / k.total_riziers)} % des comptes` : null}
-              icon="👤" color="#62bb46"
+              icon="👤" color={PFS.green}
             />
           </div>
 
@@ -146,13 +147,13 @@ export default function AdminConnexionsRiziers() {
                 <XAxis dataKey="periode" tick={{ fontSize: 10, fill: '#9ca3af' }} tickLine={false} axisLine={false} interval={v.interval} />
                 <YAxis tick={{ fontSize: 10, fill: '#9ca3af' }} tickLine={false} axisLine={false} allowDecimals={false} />
                 <Tooltip content={<CustomTooltip />} cursor={{ fill: '#f3f4f6' }} />
-                <Bar dataKey="connexions" name="Connexions"        fill="#1b75bc" radius={[3,3,0,0]} maxBarSize={24} />
-                <Bar dataKey="riziers"    name="Riziers connectés" fill="#62bb46" radius={[3,3,0,0]} maxBarSize={24} />
+                <Bar dataKey="connexions" name="Connexions"        fill={PFS.blue} radius={[3,3,0,0]} maxBarSize={24} />
+                <Bar dataKey="riziers"    name="Riziers connectés" fill={PFS.green} radius={[3,3,0,0]} maxBarSize={24} />
               </BarChart>
             </ResponsiveContainer>
             <div className="flex gap-4 mt-2 text-xs text-gray-500">
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm bg-[#1b75bc] inline-block" />Connexions</span>
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm bg-[#62bb46] inline-block" />Riziers connectés</span>
+              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm bg-pfs-blue inline-block" />Connexions</span>
+              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm bg-pfs-green inline-block" />Riziers connectés</span>
             </div>
           </div>
 
@@ -187,7 +188,7 @@ export default function AdminConnexionsRiziers() {
                     {riziers.map(r => (
                       <tr key={r.id} className="hover:bg-gray-50 border-b border-gray-50 last:border-0">
                         <td className="table-cell">
-                          <Link to={`/admin/users/${r.id}`} className="font-medium text-gray-900 text-sm hover:text-[#1b75bc]">{r.nom}</Link>
+                          <Link to={`/admin/users/${r.id}`} className="font-medium text-gray-900 text-sm hover:text-pfs-blue">{r.nom}</Link>
                         </td>
                         <td className="table-cell text-sm text-gray-600">{r.rizerie || <span className="text-gray-300">-</span>}</td>
                         <td className="table-cell text-sm text-gray-600 whitespace-nowrap">{fmtPays(r.pays) || <span className="text-gray-300">-</span>}</td>
@@ -196,7 +197,7 @@ export default function AdminConnexionsRiziers() {
                             key={col}
                             className={`table-cell text-sm text-right tabular-nums ${
                               r[col] === 0 ? 'text-gray-300'
-                                : col === vue ? 'font-semibold text-[#1b75bc]' : 'text-gray-600'
+                                : col === vue ? 'font-semibold text-pfs-blue' : 'text-gray-600'
                             }`}
                           >
                             {r[col]}

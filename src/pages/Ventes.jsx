@@ -153,7 +153,7 @@ export default function Ventes() {
       <div className="card p-0 overflow-x-auto">
         {loading ? (
           <div className="flex justify-center py-10">
-            <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
+            <span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
           </div>
         ) : ventes.length === 0 ? (
           <p className="text-sm text-gray-400 text-center py-10">Aucune vente trouvée</p>
@@ -181,7 +181,7 @@ export default function Ventes() {
                     </td>
                     <td className="table-cell min-w-[10rem]">
                       {multi ? (
-                        <button type="button" className="text-[#1b75bc] underline-offset-2 hover:underline" onClick={() => setOuverte(ouverte === v.id ? null : v.id)}>
+                        <button type="button" className="text-pfs-blue underline-offset-2 hover:underline" onClick={() => setOuverte(ouverte === v.id ? null : v.id)}>
                           {resumeProduits(v)} {ouverte === v.id ? '▴' : '▾'}
                         </button>
                       ) : (
@@ -196,7 +196,7 @@ export default function Ventes() {
                     <td className="table-cell text-right whitespace-nowrap tabular-nums">
                       {v.statut_paiement === 'Paye' ? <span className="text-xs text-green-700">Soldé</span> : fmt(solde)}
                       {resteADeclarer(v) > 0 && !isComptable && (
-                        <Link to={lienEncaisser(v)} className="block text-[11px] font-semibold text-[#1b75bc] hover:underline">Encaisser</Link>
+                        <Link to={lienEncaisser(v)} className="block text-[11px] font-semibold text-pfs-blue hover:underline">Encaisser</Link>
                       )}
                     </td>
                     <td className="table-cell whitespace-nowrap">

@@ -8,6 +8,7 @@ import api from '../services/api'
 import Panel from '../components/Panel'
 import BarList from '../components/BarList'
 import { formatCFA as fmt } from '../utils/format'
+import { PFS } from '../theme/couleurs'
 
 const pct = (n) => n != null ? Math.round(n) + ' %' : '-'
 
@@ -16,7 +17,7 @@ const CustomTooltip = ({ active, payload, label }) => {
     return (
       <div className="bg-white border border-gray-200 rounded-lg px-3 py-2 shadow text-sm">
         <p className="font-semibold text-gray-700">{label}</p>
-        <p className="text-[#1b75bc]">{Number(payload[0].value).toLocaleString('fr-FR')} F</p>
+        <p className="text-pfs-blue">{Number(payload[0].value).toLocaleString('fr-FR')} F</p>
       </div>
     )
   }
@@ -50,7 +51,7 @@ export default function Dashboard() {
   const prodArr = (data?.ca_par_produit || []).map((p) => ({ label: p.produit, val: p.ca, disp: fmt(p.ca) }))
   const atteinteVendeurs = (data?.atteinte_vendeurs || []).map((v) => ({
     label: v.nom, val: v.taux_atteinte, disp: pct(v.taux_atteinte),
-    color: v.taux_atteinte >= 100 ? '#4f9d37' : v.taux_atteinte >= 80 ? '#1b75bc' : '#CC0000',
+    color: v.taux_atteinte >= 100 ? PFS.greenDark : v.taux_atteinte >= 80 ? PFS.blue : '#CC0000',
   }))
   const mv = data?.mouvements || {}
 
@@ -119,9 +120,9 @@ export default function Dashboard() {
                   />
                   <Tooltip content={<CustomTooltip />} />
                   {objectifMensuel > 0 && (
-                    <ReferenceLine y={objectifMensuel} stroke="#4f9d37" strokeDasharray="6 4" label={{ value: `Objectif ${fmt(objectifMensuel)}/mois`, fontSize: 11, fill: '#1B5E20', position: 'insideTopLeft' }} />
+                    <ReferenceLine y={objectifMensuel} stroke={PFS.greenDark} strokeDasharray="6 4" label={{ value: `Objectif ${fmt(objectifMensuel)}/mois`, fontSize: 11, fill: '#1B5E20', position: 'insideTopLeft' }} />
                   )}
-                  <Bar dataKey="ca" fill="#1b75bc" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="ca" fill={PFS.blue} radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -138,7 +139,7 @@ export default function Dashboard() {
           <BarList items={topClients} labelWidth="140px" dense />
         </Panel>
         <Panel title="CA par segment">
-          <BarList items={segArr} labelWidth="140px" dense color="#0f4c81" />
+          <BarList items={segArr} labelWidth="140px" dense color={PFS.blueDark} />
         </Panel>
         <Panel title="CA par région">
           <BarList items={regArr} labelWidth="120px" dense color="#4a9bd6" />
@@ -154,7 +155,7 @@ export default function Dashboard() {
           right={<Link to="/actions" className="text-xs font-semibold" style={{ color: 'var(--cc-accent)' }}>Voir les alertes →</Link>}
         >
           <div className="grid grid-cols-2 gap-4">
-            <Stat label="Clients gagnés" value={mv.clients_gagnes ?? 0} sub="opportunités signées" color="#4f9d37" />
+            <Stat label="Clients gagnés" value={mv.clients_gagnes ?? 0} sub="opportunités signées" color={PFS.greenDark} />
             <Stat label="Clients perdus" value={mv.clients_perdus ?? 0} sub="prospects perdus" color="#CC0000" />
             <Stat label="Nouveaux contrats" value={mv.nouveaux_contrats ?? 0} sub="signés cette année" />
             <Stat label="Cmd en retard" value={mv.cmd_retard ?? 0} sub="paiement" color="#F9A825" />
@@ -218,7 +219,7 @@ function Stat({ label, value, sub, color }) {
 function Loader() {
   return (
     <div className="flex items-center justify-center py-20">
-      <span className="w-8 h-8 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
+      <span className="w-8 h-8 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
     </div>
   )
 }

@@ -28,7 +28,7 @@ export function ModeButtons({ value, onChange, avecCredit = false, modes = MODES
             onClick={() => onChange(m)}
             className={`px-3 py-1.5 rounded-lg border text-sm font-medium transition-colors ${
               actif
-                ? 'border-[#1b75bc] bg-[#eaf3fb] text-[#1b75bc]'
+                ? 'border-pfs-blue bg-pfs-blue-tint text-pfs-blue'
                 : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
             }`}
           >

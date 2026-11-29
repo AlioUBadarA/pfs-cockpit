@@ -6,6 +6,7 @@ import DataTable from '../components/DataTable'
 import { useAuth } from '../context/AuthContext'
 import { askConfirm } from '../utils/askConfirm'
 import { LienCompte } from '../components/CompteCommun'
+import { PFS } from '../theme/couleurs'
 
 const fmt = (n) => Number(n || 0).toLocaleString('fr-FR') + ' F'
 
@@ -42,7 +43,7 @@ export default function Managers() {
 
   if (loading) return (
     <div className="flex justify-center py-16">
-      <span className="w-8 h-8 border-4 border-[#388E3C] border-t-transparent rounded-full animate-spin" />
+      <span className="w-8 h-8 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
     </div>
   )
 
@@ -74,7 +75,7 @@ export default function Managers() {
           )}
         >
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-            <KpiCard title="CA cumulé YTD" value={fmt(mg.ca_ytd)} sub={`objectif ${fmt(mg.obj_annuel)}`} color="#1b75bc" />
+            <KpiCard title="CA cumulé YTD" value={fmt(mg.ca_ytd)} sub={`objectif ${fmt(mg.obj_annuel)}`} color={PFS.blue} />
             <KpiCard title="Atteinte" value={`${Math.round(mg.taux_atteinte)} %`} color={mg.taux_atteinte >= 100 ? '#1B5E20' : mg.taux_atteinte >= 90 ? '#F9A825' : '#CC0000'} />
             <KpiCard title="Projection annuelle" value={fmt(mg.forecast)} sub={mg.obj_annuel ? `${Math.round(mg.forecast / mg.obj_annuel * 100)} % / obj` : ''} />
             <KpiCard title="Marge nette" value={fmt(mg.marge)} />

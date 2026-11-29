@@ -167,7 +167,7 @@ export default function Topbar({ collapsed, onToggleCollapse, onOpenMobileNav, o
         type="button"
         onClick={onOpenMobileNav}
         aria-label="Ouvrir le menu"
-        className="flex h-9 w-9 flex-none items-center justify-center rounded-lg text-[#5b6b77] transition-colors hover:bg-[#f5f9fc] hover:text-[#0b2a47] md:hidden"
+        className="flex h-9 w-9 flex-none items-center justify-center rounded-lg text-[#5b6b77] transition-colors hover:bg-pfs-blue-wash hover:text-pfs-blue-ink md:hidden"
       >
         <NavIcon name="menu" />
       </button>
@@ -178,7 +178,7 @@ export default function Topbar({ collapsed, onToggleCollapse, onOpenMobileNav, o
         onClick={onToggleCollapse}
         aria-label={collapsed ? 'Déplier le menu' : 'Replier le menu'}
         aria-expanded={!collapsed}
-        className="hidden h-9 w-9 flex-none items-center justify-center rounded-lg text-[#5b6b77] transition-colors hover:bg-[#f5f9fc] hover:text-[#0b2a47] md:flex"
+        className="hidden h-9 w-9 flex-none items-center justify-center rounded-lg text-[#5b6b77] transition-colors hover:bg-pfs-blue-wash hover:text-pfs-blue-ink md:flex"
       >
         <NavIcon name="panelLeft" />
       </button>
@@ -188,7 +188,7 @@ export default function Topbar({ collapsed, onToggleCollapse, onOpenMobileNav, o
         <Link
           to="/"
           aria-label="Accueil"
-          className="flex h-7 w-7 flex-none items-center justify-center rounded-md text-[#8a99a4] transition-colors hover:bg-[#f5f9fc] hover:text-[#1b75bc]"
+          className="flex h-7 w-7 flex-none items-center justify-center rounded-md text-[#8a99a4] transition-colors hover:bg-pfs-blue-wash hover:text-pfs-blue"
         >
           <NavIcon name="home" className="h-4 w-4" />
         </Link>
@@ -200,7 +200,7 @@ export default function Topbar({ collapsed, onToggleCollapse, onOpenMobileNav, o
               {!isLast && crumb.to ? (
                 <Link
                   to={crumb.to}
-                  className="truncate rounded px-1 text-[12.5px] text-[#7a8b97] transition-colors hover:text-[#1b75bc]"
+                  className="truncate rounded px-1 text-[12.5px] text-[#7a8b97] transition-colors hover:text-pfs-blue"
                 >
                   {crumb.label}
                 </Link>
@@ -208,7 +208,7 @@ export default function Topbar({ collapsed, onToggleCollapse, onOpenMobileNav, o
                 <span
                   aria-current={isLast ? 'page' : undefined}
                   className={`truncate px-1 text-[12.5px] ${
-                    isLast ? 'font-semibold text-[#0b2a47]' : 'text-[#7a8b97]'
+                    isLast ? 'font-semibold text-pfs-blue-ink' : 'text-[#7a8b97]'
                   }`}
                 >
                   {crumb.label}
@@ -220,7 +220,7 @@ export default function Topbar({ collapsed, onToggleCollapse, onOpenMobileNav, o
       </nav>
 
       {/* Titre courant sur mobile */}
-      <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold text-[#0b2a47] sm:hidden">
+      <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold text-pfs-blue-ink sm:hidden">
         {currentPage}
       </span>
 
@@ -236,8 +236,8 @@ export default function Topbar({ collapsed, onToggleCollapse, onOpenMobileNav, o
         aria-expanded={activeMenu === 'search'}
         className={`flex h-9 flex-none items-center gap-2 rounded-lg border px-2 text-[#7a8b97] transition-colors sm:px-2.5 ${
           activeMenu === 'search'
-            ? 'border-[#bcd8ee] bg-[#eef6fc] text-[#1b75bc]'
-            : 'border-transparent hover:border-[#e6ebef] hover:bg-[#f6f8fa] hover:text-[#0b2a47]'
+            ? 'border-[#bcd8ee] bg-[#eef6fc] text-pfs-blue'
+            : 'border-transparent hover:border-[#e6ebef] hover:bg-[#f6f8fa] hover:text-pfs-blue-ink'
         }`}
       >
         <NavIcon name="search" className="h-[18px] w-[18px]" />
@@ -264,7 +264,7 @@ export default function Topbar({ collapsed, onToggleCollapse, onOpenMobileNav, o
               onKeyDown={handleSearchKeyDown}
               placeholder="Rechercher une page..."
               aria-label="Rechercher une page"
-              className="h-11 w-full min-w-0 bg-transparent text-[13px] text-[#0b2a47] outline-none placeholder:text-[#a3b0ba]"
+              className="h-11 w-full min-w-0 bg-transparent text-[13px] text-pfs-blue-ink outline-none placeholder:text-[#a3b0ba]"
             />
             <kbd className="hidden flex-none rounded border border-[#e2e8ed] bg-[#f8fafb] px-1.5 py-0.5 text-[10px] font-medium text-[#9aa8b2] sm:inline">
               Échap
@@ -292,7 +292,7 @@ export default function Topbar({ collapsed, onToggleCollapse, onOpenMobileNav, o
                 >
                   <span
                     className={`flex h-7 w-7 flex-none items-center justify-center rounded-lg ${
-                      index === activeIndex ? 'bg-[#dcecf9] text-[#1b75bc]' : 'bg-[#f2f5f7] text-[#8a99a4]'
+                      index === activeIndex ? 'bg-[#dcecf9] text-pfs-blue' : 'bg-[#f2f5f7] text-[#8a99a4]'
                     }`}
                   >
                     <NavIcon name="chevronRight" className="h-3.5 w-3.5" />
@@ -327,8 +327,8 @@ export default function Topbar({ collapsed, onToggleCollapse, onOpenMobileNav, o
         aria-expanded={activeMenu === 'notifications'}
         className={`relative flex h-9 w-9 flex-none items-center justify-center rounded-lg transition-colors ${
           activeMenu === 'notifications'
-            ? 'bg-[#eef6fc] text-[#1b75bc]'
-            : 'text-[#5b6b77] hover:bg-[#f5f9fc] hover:text-[#0b2a47]'
+            ? 'bg-[#eef6fc] text-pfs-blue'
+            : 'text-[#5b6b77] hover:bg-pfs-blue-wash hover:text-pfs-blue-ink'
         }`}
       >
         <NavIcon name="bell" className="h-[18px] w-[18px]" />
@@ -348,7 +348,7 @@ export default function Topbar({ collapsed, onToggleCollapse, onOpenMobileNav, o
           className="cc-pop absolute right-2 top-[calc(100%+8px)] z-50 w-[calc(100vw-1rem)] max-w-[336px] overflow-hidden rounded-xl border border-[#e3e9ee] bg-white shadow-[0_20px_50px_-20px_rgba(16,37,54,.4)] sm:right-5"
         >
           <div className="flex items-center justify-between border-b border-[#eef1f4] px-4 py-3">
-            <p className="text-[12.5px] font-semibold text-[#0b2a47]">Alertes à traiter</p>
+            <p className="text-[12.5px] font-semibold text-pfs-blue-ink">Alertes à traiter</p>
             <span className="rounded-full bg-[#f2f5f7] px-2 py-0.5 text-[10px] font-semibold text-[#5b6b77]">
               {alerts.status === 'ready' ? alertCount : '...'}
             </span>
@@ -370,7 +370,7 @@ export default function Topbar({ collapsed, onToggleCollapse, onOpenMobileNav, o
                   <div className="min-w-0">
                     <p className="text-[10.5px] font-semibold uppercase tracking-wide text-[#8a99a4]">{a.cat}</p>
                     {a.cat === 'Paiement producteur'
-                      ? <Link to="/paiements-producteurs" onClick={closeMenus} className="text-[12px] leading-snug text-[#1b75bc] hover:underline">{a.msg}</Link>
+                      ? <Link to="/paiements-producteurs" onClick={closeMenus} className="text-[12px] leading-snug text-pfs-blue hover:underline">{a.msg}</Link>
                       : <p className="text-[12px] leading-snug text-[#1f2d38]">{a.msg}</p>}
                   </div>
                 </li>
@@ -380,7 +380,7 @@ export default function Topbar({ collapsed, onToggleCollapse, onOpenMobileNav, o
           <Link
             to="/actions"
             onClick={closeMenus}
-            className="flex items-center justify-between border-t border-[#eef1f4] bg-[#fafbfc] px-4 py-2.5 text-[12px] font-medium text-[#1b75bc] transition-colors hover:bg-[#eef6fc]"
+            className="flex items-center justify-between border-t border-[#eef1f4] bg-[#fafbfc] px-4 py-2.5 text-[12px] font-medium text-pfs-blue transition-colors hover:bg-[#eef6fc]"
           >
             Consulter les alertes
             <NavIcon name="chevronRight" className="h-3.5 w-3.5" />
@@ -399,12 +399,12 @@ export default function Topbar({ collapsed, onToggleCollapse, onOpenMobileNav, o
         aria-haspopup="menu"
         aria-expanded={activeMenu === 'profile'}
         className={`flex h-10 flex-none items-center gap-2 rounded-lg py-1 pl-1 pr-1 transition-colors sm:pr-2 ${
-          activeMenu === 'profile' ? 'bg-[#f5f9fc]' : 'hover:bg-[#f5f9fc]'
+          activeMenu === 'profile' ? 'bg-pfs-blue-wash' : 'hover:bg-pfs-blue-wash'
         }`}
       >
         <span
           className="flex h-8 w-8 flex-none items-center justify-center rounded-full text-[11.5px] font-bold text-white shadow-sm"
-          style={{ background: 'linear-gradient(135deg, #1b75bc 0%, #2f9a7c 100%)' }}
+          style={{ background: 'linear-gradient(135deg, #1b75bc 0%, #0f4c81 100%)' }}
           aria-hidden="true"
         >
           {initials}
@@ -426,13 +426,13 @@ export default function Topbar({ collapsed, onToggleCollapse, onOpenMobileNav, o
           <div className="flex items-start gap-3 border-b border-[#eef1f4] px-4 py-4">
             <span
               className="flex h-10 w-10 flex-none items-center justify-center rounded-full text-[13px] font-bold text-white shadow-sm"
-              style={{ background: 'linear-gradient(135deg, #1b75bc 0%, #2f9a7c 100%)' }}
+              style={{ background: 'linear-gradient(135deg, #1b75bc 0%, #0f4c81 100%)' }}
               aria-hidden="true"
             >
               {initials}
             </span>
             <div className="min-w-0">
-              <p className="truncate text-[13px] font-semibold text-[#0b2a47]">{user?.nom}</p>
+              <p className="truncate text-[13px] font-semibold text-pfs-blue-ink">{user?.nom}</p>
               <p className="truncate text-[11px] text-[#8a99a4]">{user?.email}</p>
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                 {user?.role && <RoleBadge role={user.role} />}
@@ -446,7 +446,7 @@ export default function Topbar({ collapsed, onToggleCollapse, onOpenMobileNav, o
               to="/profil/mot-de-passe"
               role="menuitem"
               onClick={closeMenus}
-              className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[12.5px] text-[#4b5c68] transition-colors hover:bg-[#f5f9fc] hover:text-[#0b2a47]"
+              className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[12.5px] text-[#4b5c68] transition-colors hover:bg-pfs-blue-wash hover:text-pfs-blue-ink"
             >
               <NavIcon name="key" className="h-4 w-4 text-[#8a99a4]" />
               Changer le mot de passe

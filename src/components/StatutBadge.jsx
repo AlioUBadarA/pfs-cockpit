@@ -1,11 +1,11 @@
 // Gère les deux formes : 'Paye' (DB) et 'Payé' (affichage)
 const CONFIG = {
-  'Payé':      { label: 'Payé',      cls: 'bg-[#eef8ea] text-[#2f6b1f] border border-[#b9e0aa]' },
-  'Paye':      { label: 'Payé',      cls: 'bg-[#eef8ea] text-[#2f6b1f] border border-[#b9e0aa]' },
+  'Payé':      { label: 'Payé',      cls: 'bg-pfs-green-tint text-[#2f6b1f] border border-[#b9e0aa]' },
+  'Paye':      { label: 'Payé',      cls: 'bg-pfs-green-tint text-[#2f6b1f] border border-[#b9e0aa]' },
   'En cours':  { label: 'En cours',  cls: 'bg-amber-50 text-amber-800 border border-amber-300' },
   'En retard': { label: 'En retard', cls: 'bg-red-100 text-red-800 border border-red-300' },
-  'Actif':     { label: 'Actif',     cls: 'bg-[#eef8ea] text-[#2f6b1f] border border-[#b9e0aa]' },
-  'Prospect':  { label: 'Prospect',  cls: 'bg-[#eaf3fb] text-[#1b75bc] border border-[#b9d6ec]' },
+  'Actif':     { label: 'Actif',     cls: 'bg-pfs-green-tint text-[#2f6b1f] border border-[#b9e0aa]' },
+  'Prospect':  { label: 'Prospect',  cls: 'bg-pfs-blue-tint text-pfs-blue border border-[#b9d6ec]' },
   'Dormant':   { label: 'Dormant',   cls: 'bg-red-100 text-red-800 border border-red-300' },
 }
 

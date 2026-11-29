@@ -81,7 +81,7 @@ export default function AdminSuspensions({ onChange }) {
 
       {loading ? (
         <div className="flex justify-center py-10">
-          <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
+          <span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
         </div>
       ) : filtres.length === 0 ? (
         <div className="card text-center py-10">
@@ -104,7 +104,7 @@ export default function AdminSuspensions({ onChange }) {
                 {filtres.map(u => (
                   <tr key={u.id} className="hover:bg-gray-50 border-b border-gray-50 last:border-0 align-top">
                     <td className="table-cell">
-                      <Link to={`/admin/users/${u.id}`} className="font-semibold text-gray-900 text-sm hover:text-[#1b75bc]">{u.nom}</Link>
+                      <Link to={`/admin/users/${u.id}`} className="font-semibold text-gray-900 text-sm hover:text-pfs-blue">{u.nom}</Link>
                       <div className="text-xs text-gray-400">{u.email}</div>
                     </td>
                     <td className="table-cell"><RoleBadge role={u.role} /></td>

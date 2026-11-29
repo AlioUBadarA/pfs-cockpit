@@ -7,6 +7,7 @@ import DataTable from '../components/DataTable'
 import Modal from '../components/Modal'
 import ClientPicker from '../components/ClientPicker'
 import { formatDate as fmtDate } from '../utils/format'
+import { PFS } from '../theme/couleurs'
 
 // Une activité porte toujours sur un client ou un prospect choisi dans la liste.
 const TYPES = ['Visite client', 'Appel', 'Réunion', 'Démonstration', 'Négociation', 'Relance', 'Contrat signé', 'Vente', 'Recouvrement', 'Prospection', 'Livraison', 'Alerte', 'Autre']
@@ -71,7 +72,7 @@ export default function Activites() {
     fmtDate(a.date), a.vendeur_nom || '-',
     { v: a.type, c: a.type === 'Contrat signé' ? '#1B5E20' : a.type === 'Relance' ? '#F9A825' : undefined },
     a.cible || '-',
-    { v: a.resultat, c: a.resultat === 'Positif' ? '#1B5E20' : a.resultat === 'Négatif' ? '#CC0000' : '#8a7f6e' },
+    { v: a.resultat, c: a.resultat === 'Positif' ? '#1B5E20' : a.resultat === 'Négatif' ? '#CC0000' : PFS.slateLight },
   ])
 
   return (
@@ -89,7 +90,7 @@ export default function Activites() {
       {error && !modalOpen && <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3">{error}</div>}
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <KpiCard title="Activités totales" value={activites.length} sub="historique" color="#1b75bc" />
+        <KpiCard title="Activités totales" value={activites.length} sub="historique" color={PFS.blue} />
         <KpiCard title="Rythme hebdo" value={`${perWeek} / sem`} sub={`moyenne sur ${semainesEcoulees} semaine(s)`} />
         <KpiCard title="Contrats signés" value={signes} sub="issus du terrain" color="#1B5E20" />
         <KpiCard title="Taux positif" value={`${tauxPositif} %`} sub="résultats favorables" color="#1B5E20" />
@@ -97,7 +98,7 @@ export default function Activites() {
 
       {loading ? (
         <div className="flex justify-center py-10">
-          <span className="w-7 h-7 border-4 border-[#388E3C] border-t-transparent rounded-full animate-spin" />
+          <span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
         </div>
       ) : (
         <>

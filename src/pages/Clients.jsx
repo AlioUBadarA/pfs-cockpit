@@ -9,6 +9,7 @@ import KpiCard from '../components/KpiCard'
 import { useAuth } from '../context/AuthContext'
 import { formatCFA as fmt } from '../utils/format'
 import { askConfirm } from '../utils/askConfirm'
+import { PFS } from '../theme/couleurs'
 
 // Valeurs alignées sur TYPES_VALIDES (gcr/routes/clients.js) et la contrainte CHECK de schema.sql,
 // un libellé français plus lisible est affiché, mais la valeur envoyée à l'API doit matcher exactement.
@@ -44,7 +45,7 @@ function computeRfm(c) {
   return { ...c, recence, rScore, fScore, mScore, rfm, rfmSeg }
 }
 
-const SEG_COLOR = { Champion: '#1B5E20', Fidèle: '#1b75bc', 'À développer': '#5a6b7a', Dormant: '#CC0000', 'À reconquérir': '#CC0000' }
+const SEG_COLOR = { Champion: '#1B5E20', Fidèle: PFS.blue, 'À développer': '#5a6b7a', Dormant: '#CC0000', 'À reconquérir': '#CC0000' }
 
 export default function Clients() {
   const { user } = useAuth()
@@ -213,7 +214,7 @@ export default function Clients() {
       {error && <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3">{error}</div>}
 
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-        <KpiCard title="Base clients" value={clients.length} sub={`${nbActifs} actifs`} color="#1b75bc" />
+        <KpiCard title="Base clients" value={clients.length} sub={`${nbActifs} actifs`} color={PFS.blue} />
         <KpiCard title="Clients fidèles" value={`${Math.round(retPct)} %`} sub="encore actifs" color="#1B5E20" />
         <KpiCard title="Clients perdus" value={`${Math.round(100 - retPct)} %`} sub={`${nbInactifs} inactifs`} color="#CC0000" />
         <KpiCard title="CA moyen / client" value={fmtM(caMoyen)} sub="depuis le début" />
@@ -222,7 +223,7 @@ export default function Clients() {
 
       {loading ? (
         <div className="flex justify-center py-10">
-          <span className="w-7 h-7 border-4 border-[#388E3C] border-t-transparent rounded-full animate-spin" />
+          <span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
         </div>
       ) : (
         <>
@@ -338,8 +339,8 @@ export default function Clients() {
                     onClick={() => toggleProduit(p.nom)}
                     className={`text-xs px-2.5 py-1 rounded-full border transition-colors ${
                       form.produits_interet.includes(p.nom)
-                        ? 'bg-[#1b75bc] text-white border-[#1b75bc]'
-                        : 'bg-white text-gray-600 border-gray-300 hover:border-[#1b75bc]'
+                        ? 'bg-pfs-blue text-white border-pfs-blue'
+                        : 'bg-white text-gray-600 border-gray-300 hover:border-pfs-blue'
                     }`}
                   >
                     {p.nom}

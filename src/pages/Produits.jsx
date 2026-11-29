@@ -92,7 +92,7 @@ export default function Produits() {
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         <div className="card text-center">
           <p className="text-xs text-gray-500 mb-1">Produits au catalogue</p>
-          <p className="text-2xl font-bold text-[#1b75bc]">{items.length}</p>
+          <p className="text-2xl font-bold text-pfs-blue">{items.length}</p>
         </div>
         <div className="card text-center">
           <p className="text-xs text-gray-500 mb-1">En hausse</p>
@@ -107,7 +107,7 @@ export default function Produits() {
 
       <div className="card p-0 overflow-x-auto">
         {loading ? (
-          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" /></div>
+          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" /></div>
         ) : items.length === 0 ? (
           <div className="text-center py-12 text-gray-400">
             <p className="text-sm mb-3">Aucun produit enregistré</p>
@@ -127,7 +127,7 @@ export default function Produits() {
                   <td className="table-cell font-medium">{item.nom}</td>
                   <td className="table-cell text-right">{fmt(item.prix_kg)}</td>
                   <td className="table-cell text-right">{fmt(item.cout_kg)}</td>
-                  <td className="table-cell text-right font-semibold text-[#1b75bc]">{fmt(item.prix_kg - item.cout_kg)}</td>
+                  <td className="table-cell text-right font-semibold text-pfs-blue">{fmt(item.prix_kg - item.cout_kg)}</td>
                   <td className="table-cell">
                     <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${tendanceColor(item.tendance)}`}>
                       {item.tendance}

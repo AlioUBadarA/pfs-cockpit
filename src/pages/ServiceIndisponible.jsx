@@ -141,7 +141,7 @@ export default function ServiceIndisponible() {
             type="button"
             onClick={handleRetry}
             disabled={retrying}
-            className="login-submit group inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-[14px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(27,117,188,.6)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(27,117,188,.7)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1b75bc]/25 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+            className="login-submit group inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-[14px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(27,117,188,.6)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(27,117,188,.7)] focus:outline-none focus-visible:ring-4 focus-visible:ring-pfs-blue/25 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
           >
             {retrying ? (
               <span className="h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
@@ -155,7 +155,7 @@ export default function ServiceIndisponible() {
             <a
               href={supportHref}
               {...(supportExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#d3dde4] bg-white px-5 py-3 text-[14px] font-semibold text-[#31536d] transition-colors duration-200 hover:border-[#1b75bc]/40 hover:text-[#1b75bc] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1b75bc]/20"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#d3dde4] bg-white px-5 py-3 text-[14px] font-semibold text-[#31536d] transition-colors duration-200 hover:border-pfs-blue/40 hover:text-pfs-blue focus:outline-none focus-visible:ring-4 focus-visible:ring-pfs-blue/20"
             >
               <SupportIcon className="h-4 w-4" />
               Contacter le support
@@ -166,7 +166,7 @@ export default function ServiceIndisponible() {
               onClick={() => setShowSupportHelp((value) => !value)}
               aria-expanded={showSupportHelp}
               aria-controls="support-help"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#d3dde4] bg-white px-5 py-3 text-[14px] font-semibold text-[#31536d] transition-colors duration-200 hover:border-[#1b75bc]/40 hover:text-[#1b75bc] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1b75bc]/20"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#d3dde4] bg-white px-5 py-3 text-[14px] font-semibold text-[#31536d] transition-colors duration-200 hover:border-pfs-blue/40 hover:text-pfs-blue focus:outline-none focus-visible:ring-4 focus-visible:ring-pfs-blue/20"
             >
               <SupportIcon className="h-4 w-4" />
               Contacter le support
@@ -205,10 +205,10 @@ export default function ServiceIndisponible() {
               type="button"
               onClick={handleDemo}
               disabled={demoLoading}
-              className="inline-flex items-center gap-1.5 rounded text-[12.5px] font-semibold text-[#1b75bc] underline-offset-4 transition-colors hover:text-[#1667a6] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1b75bc]/30 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded text-[12.5px] font-semibold text-pfs-blue underline-offset-4 transition-colors hover:text-[#1667a6] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-pfs-blue/30 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {demoLoading ? (
-                <span className="h-3.5 w-3.5 rounded-full border-2 border-[#1b75bc] border-t-transparent animate-spin" />
+                <span className="h-3.5 w-3.5 rounded-full border-2 border-pfs-blue border-t-transparent animate-spin" />
               ) : (
                 <SparkIcon className="h-3.5 w-3.5" />
               )}
@@ -220,7 +220,7 @@ export default function ServiceIndisponible() {
     >
       {/* Message secondaire demandé */}
       <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#dceee2] bg-[#f5fbf7] px-4 py-3 text-[13px] leading-relaxed text-[#2f6b45]">
-        <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#62bb46]/15 text-[#3f8a2c]">
+        <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-pfs-green/15 text-[#3f8a2c]">
           <CheckIcon className="h-3.5 w-3.5" />
         </span>
         <p>Merci pour votre patience et votre compréhension.</p>

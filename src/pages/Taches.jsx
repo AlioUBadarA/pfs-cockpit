@@ -37,7 +37,7 @@ function LigneTache({ t, onTerminer, onRetirer, moi }) {
     <li className="py-3 flex flex-wrap items-start gap-3 border-b border-gray-100 last:border-0">
       <div className="flex-1 min-w-[220px]">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs font-semibold text-[#1b75bc] uppercase tracking-wide">{t.type}</span>
+          <span className="text-xs font-semibold text-pfs-blue uppercase tracking-wide">{t.type}</span>
           <Cible t={t} />
           <Statut t={t} />
         </div>
@@ -96,7 +96,7 @@ function Terminer({ tache, onClose, onFait }) {
           <div className="flex gap-2" role="radiogroup" aria-label="Issue">
             {[['terminee', 'Faite'], ['non_realisee', 'Pas faite']].map(([v, l]) => (
               <button key={v} type="button" role="radio" aria-checked={statut === v} onClick={() => setStatut(v)}
-                className={`flex-1 text-sm rounded-lg border px-3 py-2 ${statut === v ? 'border-[#1b75bc] bg-blue-50 text-[#1b75bc] font-semibold' : 'border-gray-200 text-gray-600'}`}>{l}</button>
+                className={`flex-1 text-sm rounded-lg border px-3 py-2 ${statut === v ? 'border-pfs-blue bg-blue-50 text-pfs-blue font-semibold' : 'border-gray-200 text-gray-600'}`}>{l}</button>
             ))}
           </div>
           {statut === 'terminee' && (

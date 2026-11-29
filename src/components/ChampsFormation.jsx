@@ -11,7 +11,7 @@ export default function ChampsFormation({ groupe, valeurs, onChange, ouvertParDe
   return (
     <fieldset className="border border-gray-200 rounded-lg">
       <legend className="px-1">
-        <button type="button" onClick={() => setOuvert((o) => !o)} className="text-sm font-semibold text-[#1b75bc] flex items-center gap-1" aria-expanded={ouvert}>
+        <button type="button" onClick={() => setOuvert((o) => !o)} className="text-sm font-semibold text-pfs-blue flex items-center gap-1" aria-expanded={ouvert}>
           {ouvert ? '▾' : '▸'} {g.titre}
         </button>
       </legend>

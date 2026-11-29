@@ -1,3 +1,4 @@
+import { PFS } from '../theme/couleurs'
 // Table générique réutilisable : chaque cellule peut être une valeur simple,
 // ou un objet { v, sub, c (couleur), bold, bar: { value, color } } pour une cellule riche.
 function Cell({ cell, align }) {
@@ -9,7 +10,7 @@ function Cell({ cell, align }) {
             <div className="bar-row-track flex-1 min-w-[50px]">
               <div
                 className="h-full rounded-full"
-                style={{ width: `${Math.min(100, cell.bar.value)}%`, background: cell.bar.color || '#1b75bc' }}
+                style={{ width: `${Math.min(100, cell.bar.value)}%`, background: cell.bar.color || PFS.blue }}
               />
             </div>
             <span className="text-xs font-semibold tabular-nums min-w-[42px] text-right" style={{ color: cell.bar.color }}>
@@ -25,7 +26,7 @@ function Cell({ cell, align }) {
         style={{ textAlign: align, color: cell.c || undefined, fontWeight: cell.bold ? 700 : undefined }}
       >
         <div>{cell.v}</div>
-        {cell.sub && <div className="text-[10.5px] mt-0.5" style={{ color: '#a39988' }}>{cell.sub}</div>}
+        {cell.sub && <div className="text-[10.5px] mt-0.5" style={{ color: PFS.slateLight }}>{cell.sub}</div>}
       </td>
     )
   }

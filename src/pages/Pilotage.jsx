@@ -3,6 +3,7 @@ import api from '../services/api'
 import KpiCard from '../components/KpiCard'
 import Modal from '../components/Modal'
 import { formatCFA as fmt } from '../utils/format'
+import { PFS } from '../theme/couleurs'
 
 const JOURS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi']
 
@@ -41,8 +42,8 @@ function buildDefaultRows() {
   }))
 }
 
-const STATUT_COLOR = { Actif: '#1B5E20', Prospect: '#F9A825', Dormant: '#8a7f6e' }
-const PROSPECT_COLOR = { Nouveau: '#8a7f6e', Qualifié: '#1b75bc', Proposition: '#6b46c1', Négociation: '#F9A825', Gagné: '#1B5E20', Perdu: '#CC0000' }
+const STATUT_COLOR = { Actif: '#1B5E20', Prospect: '#F9A825', Dormant: PFS.slateLight }
+const PROSPECT_COLOR = { Nouveau: PFS.slateLight, Qualifié: PFS.blue, Proposition: PFS.blueDark, Négociation: '#F9A825', Gagné: '#1B5E20', Perdu: '#CC0000' }
 
 export default function Pilotage() {
   const [weekStart, setWeekStart] = useState(() => toLocalISODate(mondayOf()))
@@ -209,15 +210,15 @@ export default function Pilotage() {
 
       {/* KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard title="Objectif semaine" value={fmt(totalObjectif)} icon="🎯" color="#1b75bc" />
-        <KpiCard title="Réalisé" value={fmt(totalRealise)} icon="✅" color="#62bb46" />
-        <KpiCard title="Écart" value={fmt(totalEcart)} icon={totalEcart >= 0 ? '📈' : '📉'} color={totalEcart >= 0 ? '#1b75bc' : '#CC0000'} />
-        <KpiCard title="Taux d'exécution" value={pct(tauxExec)} icon="📊" color={tauxExec >= 80 ? '#1b75bc' : '#F9A825'} />
+        <KpiCard title="Objectif semaine" value={fmt(totalObjectif)} icon="🎯" color={PFS.blue} />
+        <KpiCard title="Réalisé" value={fmt(totalRealise)} icon="✅" color={PFS.green} />
+        <KpiCard title="Écart" value={fmt(totalEcart)} icon={totalEcart >= 0 ? '📈' : '📉'} color={totalEcart >= 0 ? PFS.blue : '#CC0000'} />
+        <KpiCard title="Taux d'exécution" value={pct(tauxExec)} icon="📊" color={tauxExec >= 80 ? PFS.blue : '#F9A825'} />
       </div>
 
       {loading ? (
         <div className="flex justify-center py-10">
-          <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
+          <span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
         </div>
       ) : (
         <div className="space-y-4">
@@ -247,7 +248,7 @@ export default function Pilotage() {
                       value={row.realise} onChange={(e) => updateRow(i, 'realise', e.target.value)} placeholder="0"
                     />
                   </div>
-                  <span className={`text-sm font-semibold whitespace-nowrap ${e >= 0 ? 'text-[#1b75bc]' : 'text-[#CC0000]'}`}>
+                  <span className={`text-sm font-semibold whitespace-nowrap ${e >= 0 ? 'text-pfs-blue' : 'text-[#CC0000]'}`}>
                     {row.objectif !== '' || row.realise !== '' ? `${e >= 0 ? '+' : ''}${e.toLocaleString('fr-FR')} F` : '-'}
                   </span>
                 </div>
@@ -262,7 +263,7 @@ export default function Pilotage() {
             <div className="flex gap-6 text-sm">
               <span>Objectif : <strong>{fmt(totalObjectif)}</strong></span>
               <span>Réalisé : <strong>{fmt(totalRealise)}</strong></span>
-              <span className={totalEcart >= 0 ? 'text-[#1b75bc]' : 'text-[#CC0000]'}>
+              <span className={totalEcart >= 0 ? 'text-pfs-blue' : 'text-[#CC0000]'}>
                 Écart : <strong>{totalEcart >= 0 ? '+' : ''}{fmt(totalEcart)}</strong>
               </span>
             </div>
@@ -289,7 +290,7 @@ export default function Pilotage() {
         />
         <div className="flex justify-end mt-3">
           <button onClick={saveActions} disabled={savingActions} className="btn-secondary flex items-center gap-2 text-sm">
-            {savingActions && <span className="w-4 h-4 border-2 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />}
+            {savingActions && <span className="w-4 h-4 border-2 border-pfs-blue border-t-transparent rounded-full animate-spin" />}
             {savingActions ? 'Enregistrement...' : 'Sauvegarder les actions'}
           </button>
         </div>
@@ -334,7 +335,7 @@ export default function Pilotage() {
                     <p className="text-sm font-medium text-gray-800">{c.nom}</p>
                     <p className="text-[11px] text-gray-400">{c.zone || 'Zone n/a'} · {c.type}</p>
                   </div>
-                  <span className="text-[11px] font-semibold" style={{ color: STATUT_COLOR[c.statut] || '#8a7f6e' }}>{c.statut}</span>
+                  <span className="text-[11px] font-semibold" style={{ color: STATUT_COLOR[c.statut] || PFS.slateLight }}>{c.statut}</span>
                 </button>
               ))
             ) : (
@@ -349,7 +350,7 @@ export default function Pilotage() {
                     <p className="text-sm font-medium text-gray-800">{p.nom}</p>
                     <p className="text-[11px] text-gray-400">{p.zone || p.region || 'Zone n/a'}</p>
                   </div>
-                  <span className="text-[11px] font-semibold" style={{ color: PROSPECT_COLOR[p.statut] || '#8a7f6e' }}>{p.statut}</span>
+                  <span className="text-[11px] font-semibold" style={{ color: PROSPECT_COLOR[p.statut] || PFS.slateLight }}>{p.statut}</span>
                 </button>
               ))
             )}

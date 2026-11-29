@@ -35,17 +35,17 @@ export function Tableau({ entetes, lignes, vide, alignDroite = [] }) {
 export function EtatCompte({ erreur, retour, libelleRetour }) {
   if (erreur) return (
     <div className="space-y-4">
-      <Link to={retour} className="text-sm text-[#1b75bc]">← {libelleRetour}</Link>
+      <Link to={retour} className="text-sm text-pfs-blue">← {libelleRetour}</Link>
       <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3">{erreur}</div>
     </div>
   )
-  return <div className="flex justify-center py-16"><span className="w-8 h-8 border-4 border-[#388E3C] border-t-transparent rounded-full animate-spin" /></div>
+  return <div className="flex justify-center py-16"><span className="w-8 h-8 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" /></div>
 }
 
 // Lien vers le compte d'un acteur, utilisé dans les listes.
 export function LienCompte({ to, children }) {
   return (
-    <Link to={to} className="text-[#1b75bc] hover:underline font-medium" onClick={(e) => e.stopPropagation()}>
+    <Link to={to} className="text-pfs-blue hover:underline font-medium" onClick={(e) => e.stopPropagation()}>
       {children}
     </Link>
   )

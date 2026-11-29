@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import api from '../services/api'
 import Panel from '../components/Panel'
+import { PFS } from '../theme/couleurs'
 
 const fmt = (n) => Number(n || 0).toLocaleString('fr-FR') + ' F'
 
@@ -11,7 +12,7 @@ function Li({ main, sub, val, color }) {
         <div className="text-[13px] text-gray-800 font-medium truncate">{main}</div>
         {sub && <div className="text-[11px] text-gray-400">{sub}</div>}
       </div>
-      <div className="text-[13px] font-semibold whitespace-nowrap" style={{ color: color || '#1a1714' }}>{val}</div>
+      <div className="text-[13px] font-semibold whitespace-nowrap" style={{ color: color || PFS.blueInk }}>{val}</div>
     </div>
   )
 }
@@ -19,7 +20,7 @@ function Li({ main, sub, val, color }) {
 function Block({ title, color, children, empty }) {
   return (
     <section className="panel">
-      <div className="flex items-center gap-2.5 pb-2.5 border-b" style={{ borderColor: '#f0ebe1' }}>
+      <div className="flex items-center gap-2.5 pb-2.5 border-b" style={{ borderColor: PFS.blueLine }}>
         <span className="w-1.5 h-4.5 rounded-sm" style={{ background: color }} />
         <span className="font-display text-[15px] font-semibold">{title}</span>
       </div>
@@ -67,7 +68,7 @@ export default function Insights() {
 
   if (loading) return (
     <div className="flex justify-center py-16">
-      <span className="w-8 h-8 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
+      <span className="w-8 h-8 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
     </div>
   )
   if (error) return <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-4 text-sm">{error}</div>
@@ -122,7 +123,7 @@ export default function Insights() {
       w: 'Management',
     },
     {
-      n: '5', c: '#7a6a52',
+      n: '5', c: PFS.slate,
       t: produitsDeclin.length ? `Arbitrer la gamme en déclin (${produitsDeclin.map((p) => p.produit).join(', ')}) vs produits à forte marge` : 'Aucun produit en déclin détecté',
       w: 'Rentabilité',
     },
@@ -144,7 +145,7 @@ export default function Insights() {
       <Panel title="Plan d'actions prioritaires" sub="conseils tirés des données du cockpit">
         <div className="flex flex-col gap-2.5">
           {actionsPrioritaires.map((a) => (
-            <div key={a.n} className="flex gap-3.5 items-center px-3.5 py-3 rounded-lg" style={{ background: '#faf8f4', border: '1px solid #f0ebe1' }}>
+            <div key={a.n} className="flex gap-3.5 items-center px-3.5 py-3 rounded-lg" style={{ background: PFS.blueWash, border: `1px solid ${PFS.blueLine}` }}>
               <div className="font-display text-2xl font-bold w-7 flex-none" style={{ color: a.c }}>{a.n}</div>
               <div className="flex-1">
                 <div className="text-[13.5px] text-gray-800 font-medium">{a.t}</div>

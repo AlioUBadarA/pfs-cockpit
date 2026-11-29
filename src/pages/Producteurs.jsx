@@ -6,6 +6,7 @@ import { LienCompte, kg } from '../components/CompteCommun'
 import { formatCFA as fmt } from '../utils/format'
 import { askConfirm } from '../utils/askConfirm'
 import { useAuth } from '../context/AuthContext'
+import { PFS } from '../theme/couleurs'
 
 // Fiches des producteurs de paddy de la rizerie.
 
@@ -54,7 +55,7 @@ export default function Producteurs() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <KpiCard title="Producteurs" value={items.length} sub={`${items.filter((p) => p.nb_actifs).length} avec un contrat actif`} color="#1b75bc" />
+        <KpiCard title="Producteurs" value={items.length} sub={`${items.filter((p) => p.nb_actifs).length} avec un contrat actif`} color={PFS.blue} />
         <KpiCard title="Paddy reçu" value={kg(items.reduce((s, p) => s + Number(p.livre_kg || 0), 0))} sub={`sur ${kg(totalVolume)} contractés`} />
         <KpiCard title="Reste à payer" value={fmt(totalReste)} sub="dû par la rizerie" color={totalReste ? '#e08e0b' : '#1B5E20'} />
       </div>
@@ -66,7 +67,7 @@ export default function Producteurs() {
           <input className="input max-w-sm" placeholder="Rechercher un nom, un numéro, une zone…" value={recherche} onChange={(e) => setRecherche(e.target.value)} />
         </div>
         {loading ? (
-          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" /></div>
+          <div className="flex justify-center py-10"><span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" /></div>
         ) : !visibles.length ? (
           <p className="text-center text-sm text-gray-400 py-10">{items.length ? 'Aucun producteur ne correspond.' : 'Aucun producteur pour le moment.'}</p>
         ) : (

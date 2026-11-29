@@ -69,7 +69,7 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
           to="/"
           onClick={handleNavigate}
           aria-label="Sales Cockpit, accueil"
-          className={`flex min-w-0 items-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#1b75bc]/40 ${
+          className={`flex min-w-0 items-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-pfs-blue/40 ${
             collapsed ? 'justify-center' : 'flex-1 gap-2.5'
           }`}
         >
@@ -78,7 +78,7 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
           </span>
           {!collapsed && (
             <span className="min-w-0">
-              <span className="block truncate font-display text-[15px] font-semibold leading-tight text-[#0b2a47]">
+              <span className="block truncate font-display text-[15px] font-semibold leading-tight text-pfs-blue-ink">
                 Sales Cockpit
               </span>
               <span className="mt-0.5 block truncate text-[10px] font-medium uppercase tracking-[0.14em] text-[#94a3ae]">
@@ -92,7 +92,7 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
             type="button"
             onClick={onToggle}
             aria-label="Fermer le menu"
-            className="flex h-9 w-9 flex-none items-center justify-center rounded-lg text-[#7a8b97] transition-colors hover:bg-[#f5f9fc] hover:text-[#0b2a47]"
+            className="flex h-9 w-9 flex-none items-center justify-center rounded-lg text-[#7a8b97] transition-colors hover:bg-pfs-blue-wash hover:text-pfs-blue-ink"
           >
             <NavIcon name="close" className="h-4 w-4" />
           </button>
@@ -134,15 +134,15 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
                           collapsed ? 'justify-center px-0' : 'gap-3 px-3'
                         } ${
                           hasActiveChild
-                            ? 'font-semibold text-[#1b75bc]'
-                            : 'text-[#4b5c68] hover:bg-[#f5f9fc] hover:text-[#0b2a47]'
+                            ? 'font-semibold text-pfs-blue'
+                            : 'text-[#4b5c68] hover:bg-pfs-blue-wash hover:text-pfs-blue-ink'
                         }`}
                       >
                         <span
                           className={`flex h-8 w-8 flex-none items-center justify-center rounded-lg transition-colors ${
                             hasActiveChild
-                              ? 'bg-[#dcecf9] text-[#1b75bc]'
-                              : 'text-[#7a8b97] group-hover:text-[#1b75bc]'
+                              ? 'bg-[#dcecf9] text-pfs-blue'
+                              : 'text-[#7a8b97] group-hover:text-pfs-blue'
                           }`}
                         >
                           <NavIcon name={item.icon} />
@@ -175,8 +175,8 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
                                   className={({ isActive }) =>
                                     `relative flex h-9 items-center rounded-lg pl-11 pr-3 text-[12.5px] transition-colors duration-150 ${
                                       isActive
-                                        ? 'bg-[#eaf3fb] font-semibold text-[#1b75bc]'
-                                        : 'text-[#64757f] hover:bg-[#f4f7f9] hover:text-[#0b2a47]'
+                                        ? 'bg-pfs-blue-tint font-semibold text-pfs-blue'
+                                        : 'text-[#64757f] hover:bg-[#f4f7f9] hover:text-pfs-blue-ink'
                                     }`
                                   }
                                 >
@@ -184,7 +184,7 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
                                     <>
                                       <span
                                         className={`absolute left-[26px] h-1.5 w-1.5 rounded-full ${
-                                          isActive ? 'bg-[#1b75bc]' : 'bg-[#c3ced5]'
+                                          isActive ? 'bg-pfs-blue' : 'bg-[#c3ced5]'
                                         }`}
                                         aria-hidden="true"
                                       />
@@ -215,8 +215,8 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
                           collapsed ? 'justify-center px-0' : 'gap-3 px-3'
                         } ${
                           isActive
-                            ? 'bg-[#eaf3fb] font-semibold text-[#1b75bc]'
-                            : 'text-[#4b5c68] hover:bg-[#f5f9fc] hover:text-[#0b2a47]'
+                            ? 'bg-pfs-blue-tint font-semibold text-pfs-blue'
+                            : 'text-[#4b5c68] hover:bg-pfs-blue-wash hover:text-pfs-blue-ink'
                         }`
                       }
                     >
@@ -224,15 +224,15 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
                         <>
                           {isActive && !collapsed && (
                             <span
-                              className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-[#1b75bc]"
+                              className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-pfs-blue"
                               aria-hidden="true"
                             />
                           )}
                           <span
                             className={`flex h-8 w-8 flex-none items-center justify-center rounded-lg transition-colors ${
                               isActive
-                                ? 'bg-[#dcecf9] text-[#1b75bc]'
-                                : 'text-[#7a8b97] group-hover:text-[#1b75bc]'
+                                ? 'bg-[#dcecf9] text-pfs-blue'
+                                : 'text-[#7a8b97] group-hover:text-pfs-blue'
                             }`}
                           >
                             <NavIcon name={item.icon} />
@@ -257,11 +257,11 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
             onClick={onToggle}
             aria-label={collapsed ? 'Déplier le menu' : 'Replier le menu'}
             aria-expanded={!collapsed}
-            className={`group flex h-10 w-full items-center rounded-lg text-[12.5px] font-medium text-[#64757f] transition-colors hover:bg-[#f5f9fc] hover:text-[#0b2a47] ${
+            className={`group flex h-10 w-full items-center rounded-lg text-[12.5px] font-medium text-[#64757f] transition-colors hover:bg-pfs-blue-wash hover:text-pfs-blue-ink ${
               collapsed ? 'justify-center' : 'gap-3 px-3'
             }`}
           >
-            <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg text-[#7a8b97] group-hover:text-[#1b75bc]">
+            <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg text-[#7a8b97] group-hover:text-pfs-blue">
               <NavIcon name="panelLeft" />
             </span>
             {!collapsed && <span>Réduire le menu</span>}
@@ -275,7 +275,7 @@ export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobil
       {tooltip && (
         <div
           role="tooltip"
-          className="pointer-events-none fixed z-[70] hidden -translate-y-1/2 items-center whitespace-nowrap rounded-md bg-[#0b2a47] px-2.5 py-1.5 text-[11.5px] font-medium text-white shadow-lg md:flex"
+          className="pointer-events-none fixed z-[70] hidden -translate-y-1/2 items-center whitespace-nowrap rounded-md bg-pfs-blue-ink px-2.5 py-1.5 text-[11.5px] font-medium text-white shadow-lg md:flex"
           style={{ top: tooltip.top, left: 88 }}
         >
           {tooltip.label}

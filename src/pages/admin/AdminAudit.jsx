@@ -69,19 +69,19 @@ export default function AdminAudit() {
         />
         <button
           onClick={() => setFilterDate(today)}
-          className={`px-3 py-1 rounded-full text-xs font-medium ${filterDate === today ? 'bg-[#1b75bc] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+          className={`px-3 py-1 rounded-full text-xs font-medium ${filterDate === today ? 'bg-pfs-blue text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
         >
           Aujourd'hui
         </button>
         <button
           onClick={() => setFilterDate(yesterday)}
-          className={`px-3 py-1 rounded-full text-xs font-medium ${filterDate === yesterday ? 'bg-[#1b75bc] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+          className={`px-3 py-1 rounded-full text-xs font-medium ${filterDate === yesterday ? 'bg-pfs-blue text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
         >
           Hier
         </button>
         <button
           onClick={() => setFilterDate('')}
-          className={`px-3 py-1 rounded-full text-xs font-medium ${!filterDate ? 'bg-[#1b75bc] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+          className={`px-3 py-1 rounded-full text-xs font-medium ${!filterDate ? 'bg-pfs-blue text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
         >
           Tous les jours
         </button>
@@ -91,7 +91,7 @@ export default function AdminAudit() {
       <div className="card p-0 overflow-x-auto">
         {loading ? (
           <div className="flex justify-center py-10">
-            <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
+            <span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
           </div>
         ) : logs.length === 0 ? (
           <p className="text-sm text-gray-400 text-center py-10">Aucun événement</p>

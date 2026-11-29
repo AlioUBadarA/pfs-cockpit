@@ -6,6 +6,7 @@ import Panel from '../components/Panel'
 import DataTable from '../components/DataTable'
 import BarList from '../components/BarList'
 import { useRegles } from '../utils/regles'
+import { PFS } from '../theme/couleurs'
 
 const fmt = (n) => Number(n).toLocaleString('fr-FR') + ' F'
 
@@ -48,13 +49,13 @@ export default function Rentabilite() {
 
   const rows = (data?.par_client || []).map((r) => [
     r.client_nom,
-    { v: r.type_client, c: '#8a7f6e' },
-    { v: fmt(r.ca), c: '#1b75bc', bold: true },
+    { v: r.type_client, c: PFS.slateLight },
+    { v: fmt(r.ca), c: PFS.blue, bold: true },
     fmt(r.cout),
-    { v: fmt(r.marge), c: "#1b75bc" },
+    { v: fmt(r.marge), c: PFS.blue },
     { v: <TauxBadge taux={r.taux_marge} /> },
     r.nb_ventes,
-    { v: r.vendeur_nom || '-', c: '#9a8f7e' },
+    { v: r.vendeur_nom || '-', c: PFS.slateLight },
   ])
 
   const regionArr  = (data?.par_region  || []).map((r) => ({ label: r.region,  val: r.marge, disp: fmt(r.marge) }))
@@ -64,7 +65,7 @@ export default function Rentabilite() {
     { v: r.produit, sub: r.tendance },
     fmt(r.ca), fmt(r.marge),
     { v: <TauxBadge taux={r.taux_marge} /> },
-    { v: r.tendance || '-', c: r.tendance === 'hausse' ? '#1B5E20' : r.tendance === 'déclin' ? '#CC0000' : '#8a7f6e' },
+    { v: r.tendance || '-', c: r.tendance === 'hausse' ? '#1B5E20' : r.tendance === 'déclin' ? '#CC0000' : PFS.slateLight },
   ])
 
   // Produits les plus rentables : classés par marge en valeur (le serveur trie et garde 10).
@@ -108,10 +109,10 @@ export default function Rentabilite() {
 
       {data && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <KpiCard title="CA total" value={fmt(data.ca_total)} color="#1b75bc" />
-          <KpiCard title="Coût (réel + estimé)" value={fmt(data.cout_total)} sub={`estimé à ${tauxCout}% sans coût réel saisi`} color="#8a7f6e" />
-          <KpiCard title="Marge brute" value={fmt(data.marge_total)} color="#1b75bc" />
-          <KpiCard title="Taux de marge" value={`${data.taux_marge_total}%`} color="#6b46c1" />
+          <KpiCard title="CA total" value={fmt(data.ca_total)} color={PFS.blue} />
+          <KpiCard title="Coût (réel + estimé)" value={fmt(data.cout_total)} sub={`estimé à ${tauxCout}% sans coût réel saisi`} color={PFS.slateLight} />
+          <KpiCard title="Marge brute" value={fmt(data.marge_total)} color={PFS.blue} />
+          <KpiCard title="Taux de marge" value={`${data.taux_marge_total}%`} color={PFS.blueDark} />
         </div>
       )}
 
@@ -124,8 +125,8 @@ export default function Rentabilite() {
               <YAxis tick={{ fontSize: 11 }} tickFormatter={v => (v/1000).toFixed(0)+'k'} />
               <Tooltip formatter={v => Number(v).toLocaleString('fr-FR') + ' F'} />
               <Legend />
-              <Bar dataKey="CA"    fill="#2E7D32" radius={[3,3,0,0]} />
-              <Bar dataKey="Marge" fill="#81C784" radius={[3,3,0,0]} />
+              <Bar dataKey="CA"    fill={PFS.blue} radius={[3,3,0,0]} />
+              <Bar dataKey="Marge" fill={PFS.green} radius={[3,3,0,0]} />
             </BarChart>
           </ResponsiveContainer>
         </Panel>
@@ -136,7 +137,7 @@ export default function Rentabilite() {
           <ol className="space-y-2.5">
             {topProduits.map((p, i) => (
               <li key={p.produit} className="grid grid-cols-[1.5rem_minmax(0,11rem)_minmax(0,1fr)_auto] items-center gap-3">
-                <span className={`text-xs font-bold text-center rounded-full w-6 h-6 leading-6 ${i < 3 ? 'bg-[#1b75bc] text-white' : 'bg-gray-100 text-gray-600'}`}>{i + 1}</span>
+                <span className={`text-xs font-bold text-center rounded-full w-6 h-6 leading-6 ${i < 3 ? 'bg-pfs-blue text-white' : 'bg-gray-100 text-gray-600'}`}>{i + 1}</span>
                 <span className="min-w-0">
                   <span className="block text-sm font-medium text-gray-900 truncate">{p.produit}</span>
                   <span className="block text-[11px] text-gray-500">
@@ -144,7 +145,7 @@ export default function Rentabilite() {
                   </span>
                 </span>
                 <span className="bar-row-track">
-                  <span className="block h-full rounded-full bg-[#62bb46]" style={{ width: `${Math.max(2, (Math.max(0, p.marge) / margeMax) * 100)}%` }} />
+                  <span className="block h-full rounded-full bg-pfs-green" style={{ width: `${Math.max(2, (Math.max(0, p.marge) / margeMax) * 100)}%` }} />
                 </span>
                 <span className="text-right whitespace-nowrap">
                   <span className="text-sm font-semibold text-gray-900 tabular-nums mr-2">{fmt(p.marge)}</span>

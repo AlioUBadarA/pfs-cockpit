@@ -6,6 +6,7 @@ import BarList from '../components/BarList'
 import KpiCard from '../components/KpiCard'
 import { askConfirm } from '../utils/askConfirm'
 import { LienCompte } from '../components/CompteCommun'
+import { PFS } from '../theme/couleurs'
 
 const STATUTS   = ['Nouveau','Qualifié','Proposition','Négociation','Gagné','Perdu']
 const PRIORITES = ['Haute','Normale','Basse']
@@ -161,9 +162,9 @@ export default function Prospection() {
       {error && <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3">{error}</div>}
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <KpiCard title="Prospects en cours" value={ouverts.length} color="#1b75bc" />
-        <KpiCard title="Valeur espérée" value={fmt(valeurPipeline)} color="#1b75bc" />
-        <KpiCard title="Taux de signature" value={`${tauxConversion} %`} color="#62bb46" />
+        <KpiCard title="Prospects en cours" value={ouverts.length} color={PFS.blue} />
+        <KpiCard title="Valeur espérée" value={fmt(valeurPipeline)} color={PFS.blue} />
+        <KpiCard title="Taux de signature" value={`${tauxConversion} %`} color={PFS.green} />
         <KpiCard title="Gagnés / Perdus" value={`${gagnes} / ${perdus}`} color="#F9A825" />
       </div>
 
@@ -172,7 +173,7 @@ export default function Prospection() {
           <BarList items={funnel} labelWidth="120px" color="#5a6b7a" dense />
         </Panel>
         <Panel title="Prospects par origine">
-          <BarList items={srcArr} labelWidth="140px" color="#7a6a52" dense />
+          <BarList items={srcArr} labelWidth="140px" color={PFS.slate} dense />
         </Panel>
       </div>
 
@@ -182,7 +183,7 @@ export default function Prospection() {
           <button
             key={s}
             onClick={() => setFilterStatut(filterStatut === s ? '' : s)}
-            className={`card text-center py-2 px-1 cursor-pointer border-2 transition-all ${filterStatut === s ? 'border-[#1b75bc]' : 'border-transparent'}`}
+            className={`card text-center py-2 px-1 cursor-pointer border-2 transition-all ${filterStatut === s ? 'border-pfs-blue' : 'border-transparent'}`}
           >
             <p className="text-lg font-bold text-gray-800">{stats[s] || 0}</p>
             <p className="text-[10px] text-gray-500 leading-tight">{s}</p>
@@ -194,7 +195,7 @@ export default function Prospection() {
       <div className="card p-0 overflow-x-auto">
         {loading ? (
           <div className="flex justify-center py-10">
-            <span className="w-7 h-7 border-4 border-[#1b75bc] border-t-transparent rounded-full animate-spin" />
+            <span className="w-7 h-7 border-4 border-pfs-blue border-t-transparent rounded-full animate-spin" />
           </div>
         ) : items.length === 0 ? (
           <p className="text-sm text-gray-400 text-center py-10">Aucun prospect trouvé</p>
@@ -213,7 +214,7 @@ export default function Prospection() {
                   <td className="table-cell font-medium"><LienCompte to={`/prospects/${item.id}`}>{item.nom}</LienCompte><div className="text-[10.5px] text-gray-400">{item.zone}</div></td>
                   <td className="table-cell text-xs text-gray-600">{item.region || '-'}</td>
                   <td className="table-cell text-xs text-gray-500">{item.source || '-'}</td>
-                  <td className="table-cell text-right text-xs font-semibold text-[#1b75bc]">{fmt(item.valeur_estimee)}</td>
+                  <td className="table-cell text-right text-xs font-semibold text-pfs-blue">{fmt(item.valeur_estimee)}</td>
                   <td className="table-cell">
                     <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
                       item.priorite === 'Haute' ? 'bg-red-100 text-red-700' :
